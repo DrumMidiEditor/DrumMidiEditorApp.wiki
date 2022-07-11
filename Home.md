@@ -4,4 +4,5 @@ Welcome to the DrumMidiEditorApp wiki!
 ![image](https://user-images.githubusercontent.com/97685486/178353603-2431892f-c838-459c-9803-29bb35845329.png)
 
 ![image](https://user-images.githubusercontent.com/97685486/178353664-9fccbdbf-c1e6-4138-bcb8-c2d5a43853fd.png)
+![image](https://user-images.githubusercontent.com/97685486/178359848-f49bf424-4c43-4da2-b09a-d62e901c9812.png)
 
