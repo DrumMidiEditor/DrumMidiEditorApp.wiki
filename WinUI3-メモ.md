@@ -1,4 +1,35 @@
 
-Windows UI ライブラリ (WinUI)  
+- Windows UI ライブラリ (WinUI)  
 https://docs.microsoft.com/ja-jp/windows/apps/winui/
 
+
+
+
+- リソースファイルの使い方  
+https://docs.microsoft.com/ja-jp/windows/apps/winui/winui3/localize-winui3-app
+
+Package.appxmanifest　内の下記修正
+```
+  <Resources>
+    <Resource Language="ja-JP"/>
+    <Resource Language="en-US"/>
+  </Resources>
+```
+
+[Strings] フォルダ配下に [言語フォルダ]/Resources.resw を作成  
+<img width="175" alt="image" src="https://user-images.githubusercontent.com/97685486/179852009-2007aac4-3e63-4fbe-b142-8b4bd47f28cf.png">
+
+View内で参照する場合
+```
+　<ComboBox x:Uid="ChannelNoComboBox">
+```
+
+　リソースファイルに下記のような感じで設定する  
+　　ChannelNoComboBox.Header = ヘッダテキスト  
+　　ChannelNoComboBox.Width = 100  
+
+コントロール処理内で取得する場合  
+　ResourceLoader _Resource = new()  
+　_Resource.GetString( "LabelMeasureNo" )  
+
+　AAA.BBB.CCC  を参照する場合は、AAA/BBB/CCC で取得が必要。（ . ⇒ / に置き換えて取得)  
