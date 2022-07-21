@@ -85,15 +85,7 @@ XamlHelper.InputDialogYesCancelAsync
         page,
         new(() =>
         {
-            info_new.Bpm = page.Bpm;
-
-            rs.AddBpm( info_old, info_new );
-
-            _EditResumeMng.ExcuteAndResume( rs );
-
-            UpdateBpmMeasure( measure_no );
-
-            Refresh();
+            // OKボタン押下時の後続処理
         })
     );
 
