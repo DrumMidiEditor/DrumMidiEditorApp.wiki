@@ -2,8 +2,8 @@
 - Windows UI ライブラリ (WinUI)  
 https://docs.microsoft.com/ja-jp/windows/apps/winui/
 
-
-
+- WinUI Web  
+https://microsoft.github.io/microsoft-ui-xaml/
 
 - リソースファイルの使い方  
 https://docs.microsoft.com/ja-jp/windows/apps/winui/winui3/localize-winui3-app
