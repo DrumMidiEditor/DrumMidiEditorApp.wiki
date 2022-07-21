@@ -1,11 +1,10 @@
-
-- Windows UI ライブラリ (WinUI)  
+# Windows UI ライブラリ (WinUI)  
 https://docs.microsoft.com/ja-jp/windows/apps/winui/
 
-- WinUI Web  
+# WinUI Web  
 https://microsoft.github.io/microsoft-ui-xaml/
 
-- リソースファイルの使い方  
+# リソースファイルの使い方  
 https://docs.microsoft.com/ja-jp/windows/apps/winui/winui3/localize-winui3-app
 
 Package.appxmanifest　内の下記修正
@@ -34,7 +33,7 @@ View内で参照する場合
 
 　AAA.BBB.CCC  を参照する場合は、AAA/BBB/CCC で取得が必要。（ . ⇒ / に置き換えて取得)  
 
-- マウスイベント  
+# マウスイベント  
 https://docs.microsoft.com/ja-jp/windows/apps/design/input/mouse-interactions
 
 マウスイベント：  
