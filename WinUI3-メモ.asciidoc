@@ -65,3 +65,54 @@ https://docs.microsoft.com/ja-jp/windows/apps/design/input/mouse-interactions
 
 リサイズイベント：SizeChanged  
 
+# ShowDialog の代わり
+
+CompactOverlayPresenter,OverlappedPresenterで制御できるのかなと思ったが上手くいかなかった。  
+
+ContentDialog.Content に Page(入力内容) を設定して表示するのが正しいのかな？  
+ただ、非同期処理になるので後続処理に注意が必要。  
+
+```
+var page = new PageInputBpm
+{
+    Bpm = info_new.Bpm
+};
+
+XamlHelper.InputDialogYesCancelAsync
+    (
+        Content.XamlRoot,
+        ResourcesHelper.GetString( "LabelBpm" ),
+        page,
+        new(() =>
+        {
+            info_new.Bpm = page.Bpm;
+
+            rs.AddBpm( info_old, info_new );
+
+            _EditResumeMng.ExcuteAndResume( rs );
+
+            UpdateBpmMeasure( measure_no );
+
+            Refresh();
+        })
+    );
+
+public async static void InputDialogYesCancelAsync( XamlRoot aContentXamlRoot, string aTitle, object aPageContent, string aYesButtonText, string aCancelButtonText, Action aAction )
+{
+    var cd = new ContentDialog
+    {
+        Title               = aTitle,
+        Content             = aPageContent,
+        PrimaryButtonText   = aYesButtonText,
+        CloseButtonText     = aCancelButtonText,
+        XamlRoot            = aContentXamlRoot,
+    };
+
+    var result = await cd.ShowAsync();
+        
+    if ( result == ContentDialogResult.Primary )
+    {
+        aAction();
+    }
+}
+```
