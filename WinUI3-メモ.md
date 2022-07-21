@@ -4,6 +4,12 @@ https://docs.microsoft.com/ja-jp/windows/apps/winui/
 # WinUI Web  
 https://microsoft.github.io/microsoft-ui-xaml/
 
+# 便利ツール  
+https://docs.microsoft.com/ja-jp/windows/apps/design/downloads/
+
+[WinUI 3 ギャラリー](https://www.microsoft.com/store/productId/9P3JFPWWDZRC)
+[Fluent XAML Theme Editor](https://github.com/Microsoft/fluent-xaml-theme-editor/archive/master.zip)
+
 # リソースファイルの使い方  
 https://docs.microsoft.com/ja-jp/windows/apps/winui/winui3/localize-winui3-app
 
