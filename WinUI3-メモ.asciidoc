@@ -121,6 +121,21 @@ public async static void InputDialogYesCancelAsync( XamlRoot aContentXamlRoot, s
 }
 ```
 
+# NavigationView
 
+## ページキャッシュ
 
+https://docs.microsoft.com/ja-jp/uwp/api/windows.ui.xaml.controls.page.navigationcachemode?view=winrt-18362[参考URL]
+
+NavigationView で Viewを移動すると Pageが新規作成されてしまい、
+メンバ変数の情報がリセットされてしまう。
+
+ページをキャッシュする為に Pageタグの属性「NavigationCacheMode」を
+「Enabled」または「Required」に設定する。
+
+動作の違いは、フレームのキャッシュサイズ制限（CacheSize）を超えた場合
+
+* Enabled：キャッシュされない可能性あり
+
+* Required：サイズ制限に関係なく常にエントリを生成
 
