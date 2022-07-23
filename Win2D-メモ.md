@@ -1,5 +1,3 @@
-# Win2D
-
 ## 使用パッケージ
 <img width="382" alt="image" src="https://user-images.githubusercontent.com/97685486/180598822-6b3dab7e-b04d-4e02-87f3-88acafc475bd.png">
 
