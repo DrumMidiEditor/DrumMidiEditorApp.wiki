@@ -21,7 +21,8 @@ Package.appxmanifest　内の下記修正
   </Resources>
 ```
 
-[Strings] フォルダ配下に [言語フォルダ]/Resources.resw を作成  
+[Strings] フォルダ配下に [言語フォルダ]/Resources.resw を作成
+ 
 <img width="175" alt="image" src="https://user-images.githubusercontent.com/97685486/179852009-2007aac4-3e63-4fbe-b142-8b4bd47f28cf.png">
 
 View内で参照する場合
@@ -29,48 +30,59 @@ View内で参照する場合
 　<ComboBox x:Uid="ChannelNoComboBox">
 ```
 
-　リソースファイルに下記のような感じで設定する  
+　リソースファイルに下記のような感じで設定する
+```
 　　ChannelNoComboBox.Header = ヘッダテキスト  
 　　ChannelNoComboBox.Width = 100  
+```
 
 コントロール処理内で取得する場合  
+```
 　ResourceLoader _Resource = new()  
 　_Resource.GetString( "LabelMeasureNo" )  
+```
 
 　AAA.BBB.CCC  を参照する場合は、AAA/BBB/CCC で取得が必要。（ . ⇒ / に置き換えて取得)  
 
 # マウスイベント  
 https://docs.microsoft.com/ja-jp/windows/apps/design/input/mouse-interactions
 
-マウスイベント：  
-　PointerPressed  
-　PointerMoved  
-　PointerReleased  
+マウスイベント：
+　PointerPressed
+　PointerMoved
+　PointerReleased
 
-    PointerPressed イベントと PointerReleased イベントは、常にペアで発生するわけではありません。  
-    アプリでは、ポインターの押下を終了させる可能性のあるすべてのイベント  
-    (PointerExited、PointerCanceled、PointerCaptureLost など) をリッスンして処理する必要があります。  
+    PointerPressed イベントと PointerReleased イベントは、常にペアで発生するわけではありません。
 
-マウス情報取得：  
+    アプリでは、ポインターの押下を終了させる可能性のあるすべてのイベント
+
+    (PointerExited、PointerCanceled、PointerCaptureLost など) をリッスンして処理する必要があります。
+
+マウス情報取得：
+```
 　var p = args.GetCurrentPoint( sender as FrameworkElement );  
 　p.Properties.IsLeftButtonPressed  
 　p.Position  
 　( args.KeyModifiers & VirtualKeyModifiers.Control ) == VirtualKeyModifiers.Control  
+```
 
-　マウスイベント外からの情報取得は不明。  
+　マウスイベント外からの情報取得は不明。
 
-コントロールのサイズ取得：  
-　ActualSize  
-　Height, Width は NaN が設定されてる。  
+コントロールのサイズ取得：
 
-リサイズイベント：SizeChanged  
+　ActualSize
+
+　Height, Width は NaN が設定されてる。
+
+リサイズイベント：SizeChanged
 
 # ShowDialog の代わり
 
-CompactOverlayPresenter,OverlappedPresenterで制御できるのかなと思ったが上手くいかなかった。  
+CompactOverlayPresenter,OverlappedPresenterで制御できるのかなと思ったが上手くいかなかった。
 
-ContentDialog.Content に Page(入力内容) を設定して表示するのが正しいのかな？  
-ただ、非同期処理になるので後続処理に注意が必要。  
+ContentDialog.Content に Page(入力内容) を設定して表示するのが正しいのかな？
+
+ただ、非同期処理になるので後続処理に注意が必要。
 
 ```
 var page = new PageInputBpm
@@ -108,3 +120,42 @@ public async static void InputDialogYesCancelAsync( XamlRoot aContentXamlRoot, s
     }
 }
 ```
+
+# Win2D
+
+## CanvasBitmapの作成
+全部は理解できていないが、CanvasBitmapの作成ができた。
+
+Canvasのキャプチャも同じようにできそう。（未確認）
+
+```
+var device = CanvasDevice.GetSharedDevice();
+
+var offscreen = new CanvasRenderTarget
+    (
+        device,
+        ActualSize.X,
+        ActualSize.Y,
+        96
+    );
+
+using var g = offscreen.CreateDrawingSession();
+
+// 描画処理
+g.Clear( DrawSet.SheetColor.Color );
+
+// Bitmap作成
+return CanvasBitmap.CreateFromBytes
+    ( 
+        g,
+        offscreen.GetPixelBytes( 0, 0, (int)offscreen.SizeInPixels.Width, (int)offscreen.SizeInPixels.Height ),
+        (int)offscreen.SizeInPixels.Width,
+        (int)offscreen.SizeInPixels.Height,
+        DirectXPixelFormat.B8G8R8A8UIntNormalizedSrgb,
+        96,
+        CanvasAlphaMode.Ignore
+    );
+```
+
+
+
