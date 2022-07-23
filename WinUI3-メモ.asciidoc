@@ -121,41 +121,6 @@ public async static void InputDialogYesCancelAsync( XamlRoot aContentXamlRoot, s
 }
 ```
 
-# Win2D
-
-## CanvasBitmapの作成
-全部は理解できていないが、CanvasBitmapの作成ができた。
-
-Canvasのキャプチャも同じようにできそう。（未確認）
-
-```
-var device = CanvasDevice.GetSharedDevice();
-
-var offscreen = new CanvasRenderTarget
-    (
-        device,
-        ActualSize.X,
-        ActualSize.Y,
-        96
-    );
-
-using var g = offscreen.CreateDrawingSession();
-
-// 描画処理
-g.Clear( DrawSet.SheetColor.Color );
-
-// Bitmap作成
-return CanvasBitmap.CreateFromBytes
-    ( 
-        g,
-        offscreen.GetPixelBytes( 0, 0, (int)offscreen.SizeInPixels.Width, (int)offscreen.SizeInPixels.Height ),
-        (int)offscreen.SizeInPixels.Width,
-        (int)offscreen.SizeInPixels.Height,
-        DirectXPixelFormat.B8G8R8A8UIntNormalizedSrgb,
-        96,
-        CanvasAlphaMode.Ignore
-    );
-```
 
 
 
