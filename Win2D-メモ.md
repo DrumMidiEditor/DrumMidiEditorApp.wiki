@@ -1,0 +1,139 @@
+# Win2D
+
+## 使用パッケージ
+<img width="382" alt="image" src="https://user-images.githubusercontent.com/97685486/180598822-6b3dab7e-b04d-4e02-87f3-88acafc475bd.png">
+
+## 描画
+使う機能メモ
+
+XAML
+```
+<UserControl 
+    xmlns:canvas="using:Microsoft.Graphics.Canvas.UI.Xaml"
+    Unloaded="UserControl_Unloaded">
+
+    <Grid>
+        <canvas:CanvasControl Draw="EditerCanvas_Draw" />
+    </Grid>
+</UserControl>
+```
+
+イベント処理：
+```
+private void UserControl_Unloaded( object sender, RoutedEventArgs args )
+{
+	// Win2D アンロード
+	_EqualizerCanvas.RemoveFromVisualTree();
+	_EqualizerCanvas = null;
+}
+
+private void _EqualizerCanvas_Draw( CanvasControl sender, CanvasDrawEventArgs args )
+{
+}
+```
+
+線描画：
+```
+args.DrawingSession.DrawLine
+    (
+        x1,
+        y1,
+        x2,
+        y2,
+        LineColor,
+        LineSize
+    );
+```
+
+四角
+```
+args.DrawingSession.FillRectangle
+    (
+        aDrawRect,
+        BackColor
+    );
+args.DrawingSession.DrawRectangle
+    (
+        aDrawRect,
+        aFormatRect.LineColor,
+        aFormatRect.LineSize
+    );
+```
+
+円：XY座標は円の中心点、縦横のサイズは半径で指定が必要
+```
+aGraphics.FillEllipse
+  ( 
+        (float)( rect.X + rect.Width  / 2 ),
+        (float)( rect.Y + rect.Height / 2 ),
+        rect._width  / 2,
+        rect._height / 2,
+        _FormatRect.BackColor
+  );
+```
+
+テキスト：テキストの書式設定内でフォントや左寄などの設定が必要
+```
+args.DrawingSession.DrawText
+    (
+        aLabelText,
+        aDrawRect,
+        TextColor,
+        TextFormat
+    );
+```
+
+ひし形（多角形）：CanvasControl sender の情報も必要
+```
+Vector2[] ps =
+    {
+        new( rect._x				, (float)( rect.Y + rect.Height / 2 )	),
+        new( (float)( rect.X + rect.Width / 2 )	, rect._y				),
+        new( (float)( rect.Right )		, (float)( rect.Y + rect.Height / 2 )	),
+        new( (float)( rect.X + rect.Width / 2 ) , (float)( rect.Bottom )		)
+    };
+
+// ノートOFF描画
+args.DrawingSession.DrawGeometry
+	(
+		CanvasGeometry.CreatePolygon( sender, ps ),
+		LineColor,
+		LineSize
+	);
+```
+
+
+
+## CanvasBitmapの作成
+全部は理解できていないが、CanvasBitmapの作成ができた。
+
+Canvasのキャプチャも同じようにできそう。（未確認）
+
+```
+var device = CanvasDevice.GetSharedDevice();
+
+var offscreen = new CanvasRenderTarget
+    (
+        device,
+        ActualSize.X,
+        ActualSize.Y,
+        96
+    );
+
+using var g = offscreen.CreateDrawingSession();
+
+// 描画処理
+g.Clear( DrawSet.SheetColor.Color );
+
+// Bitmap作成
+return CanvasBitmap.CreateFromBytes
+    ( 
+        g,
+        offscreen.GetPixelBytes( 0, 0, (int)offscreen.SizeInPixels.Width, (int)offscreen.SizeInPixels.Height ),
+        (int)offscreen.SizeInPixels.Width,
+        (int)offscreen.SizeInPixels.Height,
+        DirectXPixelFormat.B8G8R8A8UIntNormalizedSrgb,
+        96,
+        CanvasAlphaMode.Ignore
+    );
+```
