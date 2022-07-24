@@ -121,6 +121,46 @@ public async static void InputDialogYesCancelAsync( XamlRoot aContentXamlRoot, s
 }
 ```
 
+# Window
+
+## タイトルバーのカスタマイズ
+
+https://docs.microsoft.com/ja-jp/windows/apps/develop/title-bar?tabs=wasdk[参考URL1]
+
+https://github.com/microsoft/microsoft-ui-xaml/issues/6993[参考URL２]
+
+```
+// 独自のタイトルバー設定
+ExtendsContentIntoTitleBar = true;
+SetTitleBar( AppTitleBar );
+AppTitleTextBlock.Text = $"{Config.System.AppName}";
+```
+
+```
+<Window>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="32" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+        
+        <Grid x:Name="AppTitleBar">
+            <TextBlock
+                x:Name="AppTitleTextBlock"
+                Margin="0"
+                Padding="10"
+                VerticalAlignment="Center"
+                Style="{StaticResource CaptionTextBlockStyle}"
+                Text="App title"
+                TextWrapping="NoWrap" />
+        </Grid>
+
+        <local:PageEditerMain Grid.Row="1" />
+
+    </Grid>
+</Window>
+```
+
 # NavigationView
 
 ## ページキャッシュ
