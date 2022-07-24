@@ -128,6 +128,11 @@ Checked, Unchecked イベント処理時には、データには反映されて�
 <ToggleButton IsChecked="{x:Bind ConfigPlayer.DisplayPlayer, Mode=TwoWay}"
    Checked="PlayerDisplayToggleButton_ChangeChecked"
    Unchecked="PlayerDisplayToggleButton_ChangeChecked" />
+
+private void PlayerDisplayToggleButton_ChangeChecked( object sender, RoutedEventArgs args )
+{
+   Log.Info( $"{ConfigPlayer.DisplayPlayer}={_PlayerDisplayToggleButton.IsChecked}" );
+}
 ```
 
 
