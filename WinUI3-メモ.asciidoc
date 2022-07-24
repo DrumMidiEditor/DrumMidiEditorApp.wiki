@@ -136,6 +136,10 @@ private void PlayerDisplayToggleButton_ChangeChecked( object sender, RoutedEvent
 }
 ```
 
+下記は元データにデータ反映後、イベント処理される。（確認分）
+
+ListView_SelectionChanged
+
 
 # タグ別
 
