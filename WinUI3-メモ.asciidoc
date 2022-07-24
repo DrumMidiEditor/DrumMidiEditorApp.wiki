@@ -121,9 +121,11 @@ public async static void InputDialogYesCancelAsync( XamlRoot aContentXamlRoot, s
 }
 ```
 
-# Window
+# タグ別
 
-## タイトルバーのカスタマイズ
+## Window
+
+### タイトルバーのカスタマイズ
 
 https://docs.microsoft.com/ja-jp/windows/apps/develop/title-bar?tabs=wasdk[参考URL1]
 
@@ -161,9 +163,9 @@ AppTitleTextBlock.Text = $"{Config.System.AppName}";
 </Window>
 ```
 
-# NavigationView
+## NavigationView
 
-## ページキャッシュ
+### ページキャッシュ
 
 https://docs.microsoft.com/ja-jp/uwp/api/windows.ui.xaml.controls.page.navigationcachemode?view=winrt-18362[参考URL]
 
