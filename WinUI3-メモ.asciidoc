@@ -121,6 +121,16 @@ public async static void InputDialogYesCancelAsync( XamlRoot aContentXamlRoot, s
 }
 ```
 
+# x:Bind Mode=TwoWay
+
+Checked, Unchecked イベント処理時には、データには反映されていない。
+```
+<ToggleButton IsChecked="{x:Bind ConfigPlayer.DisplayPlayer, Mode=TwoWay}"
+   Checked="PlayerDisplayToggleButton_ChangeChecked"
+   Unchecked="PlayerDisplayToggleButton_ChangeChecked" />
+```
+
+
 # タグ別
 
 ## Window
