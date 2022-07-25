@@ -77,3 +77,32 @@ NavigationView で Viewを移動すると Pageが新規作成されてしまい�
 動作の違いは、フレームのキャッシュサイズ制限（CacheSize）を超えた場合  
 * Enabled：キャッシュされない可能性あり  
 * Required：サイズ制限に関係なく常にエントリを生成  
+
+# NumberBox
+
+## 必須入力チェック  
+
+WinUI3 の NumberBox って必須入力チェックはタグの属性から制御できるのだろうか？  
+取り合えず自前で実装しておこう
+
+```XAML
+<NumberBox x:Name="_MusicInfoBgmVolumeNumberBox" 
+    x:Uid="MusicInfoBgmVolumeNumberBox"
+    Value="{x:Bind _MusicInfo.BgmVolume, Mode=TwoWay}" 
+    Minimum="{x:Bind _ConfigMedia.BgmMinVolume, Mode=OneTime}"
+    Maximum="{x:Bind _ConfigMedia.BgmMaxVolume, Mode=OneTime}"
+    ValidationMode="InvalidInputOverwritten"
+    ValueChanged="NumberBox_RequiredInputValidation"
+/>
+```
+```C#
+private void NumberBox_RequiredInputValidation( NumberBox sender, NumberBoxValueChangedEventArgs args )
+{
+	if ( Double.IsNaN( args.NewValue ) )
+	{
+		sender.Value = args.OldValue;
+	}
+}
+```
+
+
