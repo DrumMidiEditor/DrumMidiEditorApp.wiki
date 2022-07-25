@@ -5,6 +5,10 @@
 CompactOverlayPresenter,OverlappedPresenterを使用して  
 WindowsFormのShowDialog で制御できないかと思ったが上手くいかなかった。  
 
+> 上手くいかなかったのは  
+> Windowのインスタンスを new() で作成していたことが原因なのかも。  
+> AppWindow.Create を使用すれば行けるのかも？（未確認）  
+
 基本的には、ContentDialog の Content 項目に  
 Page(入力内容) を設定して表示するのが正しいのかな？  
 
