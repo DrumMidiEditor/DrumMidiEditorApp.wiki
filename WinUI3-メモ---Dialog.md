@@ -8,6 +8,9 @@ WindowsFormのShowDialog で制御できないかと思ったが上手くいか�
 > 上手くいかなかったのは  
 > Windowのインスタンスを new() で作成していたことが原因なのかも。  
 > AppWindow.Create を使用すれば行けるのかも？（未確認）  
+>   
+> ⇒winui3 では、ElementCompositionPreview.SetAppWindowContent(appWindow, appWindowContentFrame);  
+> 　がサポートされていない模様。作成したウィンドウにコンテンツ（ページ）が設定できない・・・  
 
 基本的には、ContentDialog の Content 項目に  
 Page(入力内容) を設定して表示するのが正しいのかな？  
