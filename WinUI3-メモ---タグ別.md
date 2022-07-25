@@ -11,6 +11,12 @@
 　現状、ウィンドウに対してコンテンツが設定できないっぽい。  
 　https://github.com/microsoft/microsoft-ui-xaml/issues/6755  
 
+* CoreApplication.CreateNewView() は UWPのみサポート
+
+参考URL
+https://docs.microsoft.com/ja-jp/windows/apps/design/layout/app-window
+
+
 
 ## タイトルバーのカスタマイズ
 
