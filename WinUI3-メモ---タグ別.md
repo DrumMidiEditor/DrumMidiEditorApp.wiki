@@ -105,4 +105,30 @@ private void NumberBox_RequiredInputValidation( NumberBox sender, NumberBoxValue
 }
 ```
 
+## 入力書式設定
+
+```
+_NoteHeightNumberBox.NumberFormatter
+    = XamlHelper.CreateNumberFormatter( 1, 1, 0.1 );
+```
+
+```
+public static INumberFormatter2 CreateNumberFormatter( int aIntegerDigits, int aFractionDigits, double aIncrement )
+{
+    // NumberBox の入力書式設定
+
+    return new DecimalFormatter
+        {
+            IntegerDigits   = aIntegerDigits,
+            FractionDigits  = aFractionDigits,
+            NumberRounder   = new IncrementNumberRounder
+            {
+                Increment           = aIncrement,
+                RoundingAlgorithm   = RoundingAlgorithm.RoundUp,
+            },
+            IsGrouped       = true,
+            IsZeroSigned    = true,
+        };
+}
+```
 
