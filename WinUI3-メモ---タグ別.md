@@ -159,13 +159,23 @@ public static INumberFormatter2 CreateNumberFormatter( int aIntegerDigits, int a
             NumberRounder   = new IncrementNumberRounder
             {
                 Increment           = aIncrement,
-                RoundingAlgorithm   = RoundingAlgorithm.RoundUp,
+                RoundingAlgorithm   = RoundingAlgorithm.RoundTowardsZero, // ★注意★
             },
             IsGrouped       = true,
             IsZeroSigned    = true,
         };
 }
 ```
+
+> RoundingAlgorithm を正しく設定しないと Minimum, Maximum の設定がうまく効かないので注意  
+
+入力書式設定を行っていない状態で数値を上下すると下記のようになる。  
+<img width="119" alt="image" src="https://user-images.githubusercontent.com/97685486/181017284-a446ecb4-625e-4754-864e-295d63c3ea97.png">
+
+入力書式のRoundingAlgorithm に基づいて、数値が処理された後
+Minimum, Maximumの範囲内かのチェックが行われるので  
+RoundingAlgorithmによっては、Minimum, Maximumの値まで数値を入力できない場合がある。
+
 
 # Window
 
