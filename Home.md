@@ -16,5 +16,5 @@ Welcome to the DrumMidiEditorApp wiki!
 
 
 ![image](https://user-images.githubusercontent.com/97685486/178394823-df9a0018-bf94-4298-9917-64dd95c46fea.png)
-▼ winui3 対応後  
+▼ winui3 対応後：特に制限なく移行できた  
 <img width="722" alt="image" src="https://user-images.githubusercontent.com/97685486/181020340-8f0cd363-68bb-4226-a9eb-5f1bd199822b.png">
