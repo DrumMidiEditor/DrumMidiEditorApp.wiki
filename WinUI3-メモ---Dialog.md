@@ -17,7 +17,7 @@ Page(入力内容) を設定して表示するのが正しいのかな？
 
 ただ、非同期処理になるので後続処理に注意が必要。
 
-```
+```C#
 var page = new PageInputBpm
 {
     Bpm = info_new.Bpm
@@ -35,7 +35,7 @@ XamlHelper.InputDialogYesCancelAsync
     );
 ```
 
-```
+```C#
 public static void InputDialogOkCancelAsync( XamlRoot aContentXamlRoot, string aTitle, object aPageContent, Action aAction )
     => InputDialogOkCancelAsync
         (
@@ -84,7 +84,7 @@ Bgmフォルダと譜面フォルダが分かれているので、ファイル�
 
 https://docs.microsoft.com/ja-JP/uwp/api/windows.storage.pickers.fileopenpicker.settingsidentifier?view=winrt-22621#windows-storage-pickers-fileopenpicker-settingsidentifier[FileOpenPicker.SettingsIdentifier]
 
-```
+```C#
 public async static void OpenShowDialogAsync
 ( Window? aOwnerWindow, List<string> aFileTypeFilters, GeneralPath aOpenFilePath, PickerLocationId aInitialLocation, string aSettingsIdentifier )
 {
