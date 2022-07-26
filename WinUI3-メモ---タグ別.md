@@ -142,12 +142,12 @@ private void NumberBox_RequiredInputValidation( NumberBox sender, NumberBoxValue
 
 ## 入力書式設定
 
-```
+```C#
 _NoteHeightNumberBox.NumberFormatter
     = XamlHelper.CreateNumberFormatter( 1, 1, 0.1 );
 ```
 
-```
+```C#
 public static INumberFormatter2 CreateNumberFormatter( int aIntegerDigits, int aFractionDigits, double aIncrement )
 {
     // NumberBox の入力書式設定
@@ -205,7 +205,7 @@ SetTitleBar( AppTitleBar );
 AppTitleTextBlock.Text = $"{Config.System.AppName}";
 ```
 
-```
+```XAML
 <Window>
     <Grid>
         <Grid.RowDefinitions>
