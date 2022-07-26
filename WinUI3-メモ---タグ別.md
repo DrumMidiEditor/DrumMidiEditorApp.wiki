@@ -1,65 +1,100 @@
-# Window
+# Grid
 
-## 複数ウィンドウ
+## レイアウトの更新
 
-問題点
-* MainWindow 以外のウィンドウを作成する場合  
-　アプリ終了時にエラーとなり、アプリが終了しない。
-　<img width="693" alt="image" src="https://user-images.githubusercontent.com/97685486/180720732-eb5e2cbe-9838-4b58-a2cc-71c3e7b1c272.png">
+x:Bind でグリッドのRow,Column位置更新はできなかった。  
+コードから直接更新が必要。  
 
-* AppWindow.Create() でウィンドウ作成した場合  
-　現状、ウィンドウに対してコンテンツが設定できないっぽい。  
-　https://github.com/microsoft/microsoft-ui-xaml/issues/6755  
+```XAML
+<Grid>
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition />
+        <ColumnDefinition x:Name="_PlayerRightColumn" 
+            Width="{x:Bind ConfigPlayer.PlayerLayoutSize, Mode=TwoWay}" />
+    </Grid.ColumnDefinitions>
+    <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition />
+        <RowDefinition x:Name="_PlayerBottomRow" 
+            Height="{x:Bind ConfigPlayer.PlayerLayoutSize, Mode=TwoWay}" />
+        <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
 
-  ElementCompositionPreview.SetAppWindowContent( appWindow, page );  
-  これのメソッドが winui3 にはない。  
+    <local:PageMenuBar x:Name="_PageMenuBar" 
+        Grid.Row="0" 
+        Grid.Column="0" 
+        Grid.ColumnSpan="2" />
 
-* CoreApplication.CreateNewView() は UWPのみサポート
+    <local:PageNavigation x:Name="_PageNavigation" 
+        Grid.Row="1" 
+        Grid.RowSpan="1"
+        Grid.Column="0"
+        Grid.ColumnSpan="2" />
+    
+    <psurface:PagePlayer x:Name="_PagePlayer" 
+        Grid.Row="2" 
+        Grid.RowSpan="1"
+        Grid.Column="0"
+        Grid.ColumnSpan="2" />
 
-参考URL
-https://docs.microsoft.com/ja-jp/windows/apps/design/layout/app-window
+    <local:PageStatusBar x:Name="_PageStatusBar" 
+        Grid.Row="3" 
+        Grid.Column="0" 
+        Grid.ColumnSpan="2" />
 
-
-
-
-
-## タイトルバーのカスタマイズ
-
-参考URL  
-https://docs.microsoft.com/ja-jp/windows/apps/develop/title-bar?tabs=wasdk  
-https://github.com/microsoft/microsoft-ui-xaml/issues/6993  
-
+</Grid>
 ```
-// 独自のタイトルバー設定
-ExtendsContentIntoTitleBar = true;
-SetTitleBar( AppTitleBar );
-AppTitleTextBlock.Text = $"{Config.System.AppName}";
+
+```C#
+public void UpdateGridLayout()
+{
+    try
+    {
+        int row;
+        int rowspan;
+        int col;
+        int colspan;
+
+        switch ( ConfigPlayer.PlayerLayoutModeSelect )
+        {
+            case ConfigPlayer.PlayerLayoutMode.Right:
+                row     = 1;
+                rowspan = 2;
+                col     = 1;
+                colspan = 1;
+                break;
+            case ConfigPlayer.PlayerLayoutMode.Bottom:
+                row     = 2;
+                rowspan = 1;
+                col     = 0;
+                colspan = 2;
+                break;
+            default:
+                return;
+        }
+
+        // x:Bind経由では更新できなかったので直接設定
+        Grid.SetRowSpan     ( _PageNavigation, rowspan );
+        Grid.SetColumnSpan  ( _PageNavigation, colspan );
+
+        Grid.SetRow         ( _PagePlayer, row );
+        Grid.SetRowSpan     ( _PagePlayer, rowspan );
+        Grid.SetColumn      ( _PagePlayer, col );
+        Grid.SetColumnSpan  ( _PagePlayer, colspan );
+    }
+    catch ( Exception e )
+    {
+        Log.Error( $"{Log.GetThisMethodName}:{e.Message}" );
+    }
+}
 ```
 
-```
-<Window>
-    <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="32" />
-            <RowDefinition />
-        </Grid.RowDefinitions>
-        
-        <Grid x:Name="AppTitleBar">
-            <TextBlock
-                x:Name="AppTitleTextBlock"
-                Margin="0"
-                Padding="10"
-                VerticalAlignment="Center"
-                Style="{StaticResource CaptionTextBlockStyle}"
-                Text="App title"
-                TextWrapping="NoWrap" />
-        </Grid>
+下にプレイヤー表示  
+<img width="850" alt="image" src="https://user-images.githubusercontent.com/97685486/181009224-2717d10f-0d6d-4e90-a6d1-426a1b4452a5.png">
 
-        <local:PageEditerMain Grid.Row="1" />
+右にプレイヤー表示  
+<img width="850" alt="image" src="https://user-images.githubusercontent.com/97685486/181009346-dc0c4e95-3afd-4a7d-b6cc-74b950f95f47.png">
 
-    </Grid>
-</Window>
-```
 
 # NavigationView
 
@@ -130,5 +165,68 @@ public static INumberFormatter2 CreateNumberFormatter( int aIntegerDigits, int a
             IsZeroSigned    = true,
         };
 }
+```
+
+# Window
+
+## 複数ウィンドウ
+
+問題点
+* MainWindow 以外のウィンドウを作成する場合  
+　アプリ終了時にエラーとなり、アプリが終了しない。
+　<img width="693" alt="image" src="https://user-images.githubusercontent.com/97685486/180720732-eb5e2cbe-9838-4b58-a2cc-71c3e7b1c272.png">
+
+* AppWindow.Create() でウィンドウ作成した場合  
+　現状、ウィンドウに対してコンテンツが設定できないっぽい。  
+　https://github.com/microsoft/microsoft-ui-xaml/issues/6755  
+
+  ElementCompositionPreview.SetAppWindowContent( appWindow, page );  
+  これのメソッドが winui3 にはない。  
+
+* CoreApplication.CreateNewView() は UWPのみサポート
+
+参考URL
+https://docs.microsoft.com/ja-jp/windows/apps/design/layout/app-window
+
+
+
+
+
+## タイトルバーのカスタマイズ
+
+参考URL  
+https://docs.microsoft.com/ja-jp/windows/apps/develop/title-bar?tabs=wasdk  
+https://github.com/microsoft/microsoft-ui-xaml/issues/6993  
+
+```
+// 独自のタイトルバー設定
+ExtendsContentIntoTitleBar = true;
+SetTitleBar( AppTitleBar );
+AppTitleTextBlock.Text = $"{Config.System.AppName}";
+```
+
+```
+<Window>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="32" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+        
+        <Grid x:Name="AppTitleBar">
+            <TextBlock
+                x:Name="AppTitleTextBlock"
+                Margin="0"
+                Padding="10"
+                VerticalAlignment="Center"
+                Style="{StaticResource CaptionTextBlockStyle}"
+                Text="App title"
+                TextWrapping="NoWrap" />
+        </Grid>
+
+        <local:PageEditerMain Grid.Row="1" />
+
+    </Grid>
+</Window>
 ```
 
