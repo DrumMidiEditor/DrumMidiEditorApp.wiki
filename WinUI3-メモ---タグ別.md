@@ -114,6 +114,20 @@ public void UpdateGridLayout()
 <img width="850" alt="image" src="https://user-images.githubusercontent.com/97685486/181009346-dc0c4e95-3afd-4a7d-b6cc-74b950f95f47.png">
 
 
+# GridView
+
+## Header
+
+GridViewの Header 項目はViewの左または右に表示されるので  
+上に表示したい場合は、TextBlock で設定する。  
+
+```XAML
+<TextBlock x:Uid="InputJumpMeasure" />
+                
+<GridView>
+</GridView>
+```
+
 # NavigationView
 
 ## ページキャッシュ
