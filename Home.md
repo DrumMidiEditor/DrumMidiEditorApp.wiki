@@ -4,6 +4,9 @@ Welcome to the DrumMidiEditorApp wiki!
 ![image](https://user-images.githubusercontent.com/97685486/178353603-2431892f-c838-459c-9803-29bb35845329.png)
 
 ![image](https://user-images.githubusercontent.com/97685486/178353664-9fccbdbf-c1e6-4138-bcb8-c2d5a43853fd.png)
+▼ winui3 対応後：データの再読み込み周りがまだできていない。    
+<img width="973" alt="image" src="https://user-images.githubusercontent.com/97685486/181215349-37d51654-bdeb-458b-85b5-8fbf67bf2e76.png">
+
 ![image](https://user-images.githubusercontent.com/97685486/178359848-f49bf424-4c43-4da2-b09a-d62e901c9812.png)
 ▼ winui3 対応後：レイアウト・スタイル周りは勉強してから修正（後回し）  
 <img width="602" alt="image" src="https://user-images.githubusercontent.com/97685486/181140275-e4db1874-d310-4033-8d15-ea6b51be3a7e.png">
