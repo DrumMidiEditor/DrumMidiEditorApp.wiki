@@ -128,6 +128,12 @@ GridViewの Header 項目はViewの左または右に表示されるので
 </GridView>
 ```
 
+## 変更イベント
+
+選択内容の変更イベントは下記２つを拾う。  
+- GridView_SelectionChanged  
+- GridView_ItemClick  
+
 # NavigationView
 
 ## ページキャッシュ
