@@ -202,7 +202,6 @@ RoundingAlgorithmによっては、Minimum, Maximumの値まで数値を入力�
 問題点
 * MainWindow 以外のウィンドウを作成する場合  
 　アプリ終了時にエラーとなり、アプリが終了しない。
-　<img width="693" alt="image" src="https://user-images.githubusercontent.com/97685486/180720732-eb5e2cbe-9838-4b58-a2cc-71c3e7b1c272.png">
 
 * AppWindow.Create() でウィンドウ作成した場合  
 　現状、ウィンドウに対してコンテンツが設定できないっぽい。  
