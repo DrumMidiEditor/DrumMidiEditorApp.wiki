@@ -1,3 +1,21 @@
+# ComboBox
+
+## ItemsSource の使い方
+
+```C#
+private ObservableCollection<string> _PlayerDisplayList = new();
+```
+
+```XAML
+<ComboBox ItemsSource="{x:Bind _PlayerDisplayList, Mode=OneTime}">
+    <ComboBox.ItemTemplate>
+        <DataTemplate x:DataType="x:String">
+            <TextBlock Text="{x:Bind}" />
+        </DataTemplate>
+    </ComboBox.ItemTemplate>
+</ComboBox>
+```
+
 # Grid
 
 ## レイアウトの更新
