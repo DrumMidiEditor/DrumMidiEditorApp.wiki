@@ -96,3 +96,7 @@ private void PlayerDisplayToggleButton_ChangeChecked( object sender, RoutedEvent
 
 ListView_SelectionChanged
 
+
+OneWay,TwoWayでデータ側の変更を通知するには  
+わざわざ通知イベントの設定が必要なのか（確認中）  
+https://docs.microsoft.com/ja-jp/windows/uwp/data-binding/function-bindings
