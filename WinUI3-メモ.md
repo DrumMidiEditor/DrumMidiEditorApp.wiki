@@ -76,27 +76,3 @@ https://docs.microsoft.com/ja-jp/windows/apps/design/input/mouse-interactions
 
 リサイズイベント：SizeChanged
 
-
-# x:Bind Mode=TwoWay
-
-Checked, Unchecked イベント処理時には、データには反映されていない。
-基本的には、イベント処理後に元データに反映されるでいいのかな？
-```
-<ToggleButton IsChecked="{x:Bind ConfigPlayer.DisplayPlayer, Mode=TwoWay}"
-   Checked="PlayerDisplayToggleButton_ChangeChecked"
-   Unchecked="PlayerDisplayToggleButton_ChangeChecked" />
-
-private void PlayerDisplayToggleButton_ChangeChecked( object sender, RoutedEventArgs args )
-{
-   Log.Info( $"{ConfigPlayer.DisplayPlayer}={_PlayerDisplayToggleButton.IsChecked}" );
-}
-```
-
-下記は元データにデータ反映後、イベント処理される。（確認分）
-
-ListView_SelectionChanged
-
-
-OneWay,TwoWayでデータ側の変更を通知するには  
-わざわざ通知イベントの設定が必要なのか（確認中）  
-https://docs.microsoft.com/ja-jp/windows/uwp/data-binding/function-bindings
