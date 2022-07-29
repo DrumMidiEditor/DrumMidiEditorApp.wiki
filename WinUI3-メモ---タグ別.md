@@ -197,7 +197,7 @@ public static INumberFormatter2 CreateNumberFormatter( int aIntegerDigits, int a
             NumberRounder   = new IncrementNumberRounder
             {
                 Increment           = aIncrement,
-                RoundingAlgorithm   = RoundingAlgorithm.RoundTowardsZero, // ★注意★
+                RoundingAlgorithm   = RoundingAlgorithm.RoundHalfAwayFromZero, // ★注意★
             },
             IsGrouped       = true,
             IsZeroSigned    = true,
