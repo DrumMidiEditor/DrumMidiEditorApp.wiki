@@ -11,7 +11,10 @@ Welcome to the DrumMidiEditorApp wiki!
 ▼ winui3 対応後：レイアウト・スタイル周りは勉強してから修正（後回し）  
 <img width="602" alt="image" src="https://user-images.githubusercontent.com/97685486/181140275-e4db1874-d310-4033-8d15-ea6b51be3a7e.png">
 
-![image](https://user-images.githubusercontent.com/97685486/178377513-68d1fb6d-04a6-424f-b2f3-f8946f7ce8f4.png)
+![image](https://user-images.githubusercontent.com/97685486/178377513-68d1fb6d-04a6-424f-b2f3-f8946f7ce8f4.png)  
+▼ winui3 対応後：DataGridが .net6に対応していないので、GridViewでそれっぽくする  
+<img width="890" alt="image" src="https://user-images.githubusercontent.com/97685486/182027371-d957f799-1e2d-45f3-b15a-613652318bb8.png">
+
 ![image](https://user-images.githubusercontent.com/97685486/178381134-aaf6816a-1334-4042-87e7-32c7ac387ddb.png)
 ![image](https://user-images.githubusercontent.com/97685486/178380766-131b98a5-7c55-4330-bacd-3259ab655b42.png)
 ![image](https://user-images.githubusercontent.com/97685486/178372446-16778d83-ef70-40eb-8295-8fe9fdf4c5c0.png)
