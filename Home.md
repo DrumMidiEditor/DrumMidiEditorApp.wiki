@@ -15,7 +15,11 @@ Welcome to the DrumMidiEditorApp wiki!
 ![image](https://user-images.githubusercontent.com/97685486/178381134-aaf6816a-1334-4042-87e7-32c7ac387ddb.png)
 ![image](https://user-images.githubusercontent.com/97685486/178380766-131b98a5-7c55-4330-bacd-3259ab655b42.png)
 ![image](https://user-images.githubusercontent.com/97685486/178372446-16778d83-ef70-40eb-8295-8fe9fdf4c5c0.png)
-![image](https://user-images.githubusercontent.com/97685486/178377422-0c6ff2e7-753b-48c4-a90a-fdba53ae4288.png)
+
+![image](https://user-images.githubusercontent.com/97685486/178377422-0c6ff2e7-753b-48c4-a90a-fdba53ae4288.png)  
+▼ winui3 対応後：等幅フォント指定しても幅が揃わない設定方法が何か違うのだろうか  
+<img width="238" alt="image" src="https://user-images.githubusercontent.com/97685486/182012625-2909a83d-cc05-45f5-becb-69ac379d496f.png">
+
 
 ![image](https://user-images.githubusercontent.com/97685486/178497490-00d3bbed-a19b-41fe-984f-bdc374f09831.png)
 
