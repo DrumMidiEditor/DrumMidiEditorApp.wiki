@@ -134,6 +134,73 @@ GridViewの Header 項目はViewの左または右に表示されるので
 - GridView_SelectionChanged  
 - GridView_ItemClick  
 
+## ドラッグ＆ドロップによる並び替え
+
+ObservableCollection で ItemSourceを作成する必要があり。  
+
+```XAML
+<GridView x:Name="_MidiMapGridView"
+    ItemsSource="{x:Bind _TmpMidiMapList, Mode=OneWay}"
+    SelectionMode="Single"
+    CanReorderItems="True"
+    CanDragItems="True"
+    AllowDrop="True"
+    DragItemsStarting="MidiMapGridView_DragItemsStarting"
+    DragItemsCompleted="MidiMapGridView_DragItemsCompleted">
+```
+
+```C#
+/// <summary>
+/// 編集中のMidiMapリスト
+/// </summary>
+private readonly ObservableCollection<MidiMap> _TmpMidiMapList = new();
+
+/// <summary>
+/// MidiMapGroup のドラッグ開始
+/// </summary>
+/// <param name="sender"></param>
+/// <param name="args"></param>
+private void MidiMapGroupGridView_DragItemsStarting( object sender, DragItemsStartingEventArgs args )
+{
+        if ( args.Items.Count != 1 )
+        {
+            return;
+        }
+
+        if ( args.Items[ 0 ] is not MidiMapGroup group )
+        {
+            return;
+        }
+
+        args.Data.RequestedOperation = DataPackageOperation.Move;
+}
+
+/// <summary>
+/// MidiMapGroup のドラッグ終了
+/// </summary>
+/// <param name="sender"></param>
+/// <param name="args"></param>
+private void MidiMapGroupGridView_DragItemsCompleted( ListViewBase sender, DragItemsCompletedEventArgs args )
+{
+        switch ( args.DropResult )
+        {
+        	case DataPackageOperation.Move:
+	                if ( args.Items.Count != 1 )
+	                {
+	                    return;
+	                }
+
+	                if ( args.Items[ 0 ] is not MidiMapGroup group )
+	                {
+	                    return;
+	                }
+	                break;
+	        }
+	}
+}
+```
+
+
 # NavigationView
 
 ## ページキャッシュ
