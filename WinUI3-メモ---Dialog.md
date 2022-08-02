@@ -15,7 +15,8 @@ WindowsFormのShowDialog で制御できないかと思ったが上手くいか�
 基本的には、ContentDialog の Content 項目に  
 Page(入力内容) を設定して表示するのが正しいのかな？  
 
-ただ、非同期処理になるので後続処理に注意が必要。
+- 非同期処理になるので後続処理に注意が必要。  
+- 縦横のサイズは指定できず、幅も狭いので入力項目が多い場合は使えない  
 
 ```C#
 var page = new PageInputBpm
