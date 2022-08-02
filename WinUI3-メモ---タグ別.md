@@ -136,24 +136,24 @@ GridViewの Header 項目はViewの左または右に表示されるので
 
 ## ドラッグ＆ドロップによる並び替え
 
-ObservableCollection で ItemSourceを作成する必要があり。  
+ObservableCollection で ItemSourceを作成する必要あり。  
 
 ```XAML
-<GridView x:Name="_MidiMapGridView"
+<GridView x:Name="_MidiMapGroupGridView"
     ItemsSource="{x:Bind _TmpMidiMapList, Mode=OneWay}"
     SelectionMode="Single"
     CanReorderItems="True"
     CanDragItems="True"
     AllowDrop="True"
-    DragItemsStarting="MidiMapGridView_DragItemsStarting"
-    DragItemsCompleted="MidiMapGridView_DragItemsCompleted">
+    DragItemsStarting="MidiMapGroupGridView_DragItemsStarting"
+    DragItemsCompleted="MidiMapGroupGridView_DragItemsCompleted">
 ```
 
 ```C#
 /// <summary>
 /// 編集中のMidiMapリスト
 /// </summary>
-private readonly ObservableCollection<MidiMap> _TmpMidiMapList = new();
+private readonly ObservableCollection<MidiMapGroup> _TmpMMidiMapGroupList = new();
 
 /// <summary>
 /// MidiMapGroup のドラッグ開始
