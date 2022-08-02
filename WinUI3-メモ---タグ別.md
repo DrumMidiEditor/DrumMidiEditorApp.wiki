@@ -140,7 +140,7 @@ ObservableCollection で ItemSourceを作成する必要あり。
 
 ```XAML
 <GridView x:Name="_MidiMapGroupGridView"
-    ItemsSource="{x:Bind _TmpMidiMapList, Mode=OneWay}"
+    ItemsSource="{x:Bind _TmpMidiMapGroupList, Mode=OneWay}"
     SelectionMode="Single"
     CanReorderItems="True"
     CanDragItems="True"
@@ -153,7 +153,7 @@ ObservableCollection で ItemSourceを作成する必要あり。
 /// <summary>
 /// 編集中のMidiMapリスト
 /// </summary>
-private readonly ObservableCollection<MidiMapGroup> _TmpMMidiMapGroupList = new();
+private readonly ObservableCollection<MidiMapGroup> _TmpMidiMapGroupList = new();
 
 /// <summary>
 /// MidiMapGroup のドラッグ開始
