@@ -17,7 +17,11 @@ Welcome to the DrumMidiEditorApp wiki!
 
 ![image](https://user-images.githubusercontent.com/97685486/178381134-aaf6816a-1334-4042-87e7-32c7ac387ddb.png)
 ![image](https://user-images.githubusercontent.com/97685486/178380766-131b98a5-7c55-4330-bacd-3259ab655b42.png)
+
 ![image](https://user-images.githubusercontent.com/97685486/178372446-16778d83-ef70-40eb-8295-8fe9fdf4c5c0.png)
+▼ winui3 対応後：ContentDialogの幅制限内に収めるため、無理やり収めた。ディスプレイによって隠れるとかもあるかもしれない  
+<img width="438" alt="image" src="https://user-images.githubusercontent.com/97685486/182361193-ff818f4a-b8f3-4edb-9e59-b9e72dc35eac.png">
+
 
 ![image](https://user-images.githubusercontent.com/97685486/178377422-0c6ff2e7-753b-48c4-a90a-fdba53ae4288.png)  
 ▼ winui3 対応後：等幅フォント指定しても幅が揃わない設定方法が何か違うのだろうか  
