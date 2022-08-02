@@ -123,5 +123,51 @@ public async static void OpenShowDialogAsync
 }
 ```
 
+# 色選択ダイアログ
 
+<img width="373" alt="image" src="https://user-images.githubusercontent.com/97685486/182300071-845e84dc-a10c-43c7-9ed0-1dd8f1c1234c.png">  
 
+ContentDialog で ColorPicker を表示すると Spectrum が表示されない  
+修正予定はあるのだろうか？  
+https://github.com/microsoft/microsoft-ui-xaml/issues/6474
+
+対応としては、呼び出し元のページに ColorPickerを１個配置して
+それを呼び出すようにするのがいいのかな。  
+取り合えずはテキスト入力はできるので対応はしないが  
+
+```C#
+public async static void ColorDialogAsync( XamlRoot aContentXamlRoot, Color aColor, Action<Color> aAction )
+{
+    var content = new ColorPicker
+    {
+        Color                           = aColor,
+        ColorSpectrumComponents         = ColorSpectrumComponents.ValueSaturation,
+        ColorSpectrumShape              = ColorSpectrumShape.Box,
+        IsColorSpectrumVisible          = true,
+        IsColorPreviewVisible           = true,
+        IsMoreButtonVisible             = false,
+        IsColorSliderVisible            = true,
+        IsColorChannelTextInputVisible  = false,
+        IsHexInputVisible               = true,
+        IsAlphaEnabled                  = true,
+        IsAlphaSliderVisible            = true,
+        IsAlphaTextInputVisible         = false,
+    };
+
+    var cd = new ContentDialog
+    {
+        Title               = ResourcesHelper.GetString( "Dialog/Input" ),
+        Content             = content,
+        PrimaryButtonText   = ResourcesHelper.GetString( "Dialog/Ok" ),
+        CloseButtonText     = ResourcesHelper.GetString( "Dialog/Cancel" ),
+        XamlRoot            = aContentXamlRoot,
+    };
+
+    var result = await cd.ShowAsync();
+        
+    if ( result == ContentDialogResult.Primary )
+    {
+        aAction( content.Color );
+    }
+}
+```
