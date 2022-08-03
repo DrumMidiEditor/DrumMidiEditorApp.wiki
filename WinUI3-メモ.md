@@ -44,35 +44,3 @@ View内で参照する場合
 
 　AAA.BBB.CCC  を参照する場合は、AAA/BBB/CCC で取得が必要。（ . ⇒ / に置き換えて取得)  
 
-# マウスイベント  
-https://docs.microsoft.com/ja-jp/windows/apps/design/input/mouse-interactions
-
-マウスイベント：
-　PointerPressed
-　PointerMoved
-　PointerReleased
-
-    PointerPressed イベントと PointerReleased イベントは、常にペアで発生するわけではありません。
-
-    アプリでは、ポインターの押下を終了させる可能性のあるすべてのイベント
-
-    (PointerExited、PointerCanceled、PointerCaptureLost など) をリッスンして処理する必要があります。
-
-マウス情報取得：
-```
-　var p = args.GetCurrentPoint( sender as FrameworkElement );  
-　p.Properties.IsLeftButtonPressed  
-　p.Position  
-　( args.KeyModifiers & VirtualKeyModifiers.Control ) == VirtualKeyModifiers.Control  
-```
-
-　マウスイベント外からの情報取得は不明。
-
-コントロールのサイズ取得：
-
-　ActualSize
-
-　Height, Width は NaN が設定されてる。
-
-リサイズイベント：SizeChanged
-
