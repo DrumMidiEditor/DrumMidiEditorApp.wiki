@@ -44,3 +44,7 @@ View内で参照する場合
 
 　AAA.BBB.CCC  を参照する場合は、AAA/BBB/CCC で取得が必要。（ . ⇒ / に置き換えて取得)  
 
+コントロールのサイズ取得：
+　ActualSize
+
+　Height, Width は NaN が設定されてる。
