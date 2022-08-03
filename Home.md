@@ -1,8 +1,8 @@
 Welcome to the DrumMidiEditorApp wiki!
 
-[Page. MusicInfo](../Application-:-MusicInfo)  
-[Page. MidiMap](../Application-:-MidiMap)  
-[Page. Score](../Application-:-Score)  
+[Page. MusicInfo](./Application-:-MusicInfo)  
+[Page. MidiMap](./Application-:-MidiMap)  
+[Page. Score](./Application-:-Score)  
 
 
 
