@@ -5,6 +5,7 @@
 
 # インポート
 
+取込対象のテンプレートファイル(.dms)を選択後  
 『既存⇒インポート先へのMidiMap置換』と『インポートMidiMapSet』を表示します。  
 
 <img width="411" alt="image" src="https://user-images.githubusercontent.com/97685486/182596029-7414147f-5d8d-4cff-9134-945d5f59b57a.png">  
@@ -24,6 +25,43 @@
 
 > 『インポートMidiMapSet』 のアイテムをドラッグし  
 > 『既存⇒インポート先へのMidiMap置換』へドロップすることで、置換先のMidiMapを設定できます。  
+
+# エクスポート
+
+出力先ファイルを指定し、MidiMapSetのテンプレートファイル(.dms)を保存します。  
+（現在編集中の情報を保存）  
+
+出力ファイルの中身（サンプル）  
+```XML
+<DMS VERSION="1.0">
+  <MIDIMAPSET CHANNEL="0">
+    <MIDIMAPGROUP DISPLAY="0" KEY="0" NAME="[Cowbell]" VOLUME="27">
+      <MIDIMAP DISPLAY="1" KEY="0" NAME="Hit" MIDI="56" VOLUME="0" COLOR="#FFFFFF00" SCALE="" />
+    </MIDIMAPGROUP>
+    <MIDIMAPGROUP DISPLAY="1" KEY="1" NAME="[Hi-Hat]" VOLUME="27">
+      <MIDIMAP DISPLAY="1" KEY="3" NAME="Open 3" MIDI="26" VOLUME="0" COLOR="#FF6FFFFF" SCALE="" />
+      <MIDIMAP DISPLAY="1" KEY="2" NAME="Open 2" MIDI="25" VOLUME="0" COLOR="#FF00FFFF" SCALE="" />
+      <MIDIMAP DISPLAY="1" KEY="1" NAME="Open 1" MIDI="24" VOLUME="0" COLOR="#FF80FFFF" SCALE="" />
+    </MIDIMAPGROUP>
+    <PLAYER MODE="Sequence">
+      <PLAYERGROUP KEY="0" X="100" Y="100" MAGNIFICATION="1" />
+      <PLAYERGROUP KEY="1" X="100" Y="100" MAGNIFICATION="1" />
+    </PLAYER>
+    <PLAYER MODE="SequenceVertical">
+      <PLAYERGROUP KEY="0" X="100" Y="100" MAGNIFICATION="1" />
+      <PLAYERGROUP KEY="1" X="100" Y="100" MAGNIFICATION="1" />
+    </PLAYER>
+    <PLAYER MODE="Score">
+      <PLAYERGROUP KEY="0" X="100" Y="100" MAGNIFICATION="1" />
+      <PLAYERGROUP KEY="1" X="100" Y="100" MAGNIFICATION="1" />
+    </PLAYER>
+    <PLAYER MODE="Simuration">
+      <PLAYERGROUP KEY="0" X="100" Y="100" MAGNIFICATION="1" />
+      <PLAYERGROUP KEY="1" X="100" Y="100" MAGNIFICATION="1" />
+    </PLAYER>
+  </MIDIMAPSET>
+</DMS>
+```
 
 
 # キー変更
