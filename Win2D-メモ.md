@@ -1,5 +1,20 @@
-## 使用パッケージ
+# 使用パッケージ
 <img width="382" alt="image" src="https://user-images.githubusercontent.com/97685486/180598822-6b3dab7e-b04d-4e02-87f3-88acafc475bd.png">
+
+参考URL  
+https://baydachnyy.com/2015/08/04/win2d-how-to-use-graphics-without-knowledge-in-directx/  
+
+- CanvasControl  
+　静的な描画に適している。  
+
+- CanvasAnimatedControl  
+　WinUI3 では実装されていない。（2022/07時点）  
+
+- CanvasSwapChainPanel  
+　DirectXのプログラムしているとよく出てくる SwapChain  
+　プレイヤーの描画はこれを使うようにしないとね  
+
+# CanvasControl
 
 ## 描画
 使う機能メモ
@@ -135,3 +150,7 @@ return CanvasBitmap.CreateFromBytes
         CanvasAlphaMode.Ignore
     );
 ```
+
+# CanvasSwapChainPanel  
+
+
