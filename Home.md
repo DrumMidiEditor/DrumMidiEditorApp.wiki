@@ -4,6 +4,7 @@ Welcome to the DrumMidiEditorApp wiki!
 
 [Page. MusicInfo](./Application-:-MusicInfo)  
 [Page. MidiMap](./Application-:-MidiMap)  
+[Page. Edit](./Application-:-Edit)  
 [Page. Score](./Application-:-Score)  
 
 
