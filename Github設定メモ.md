@@ -1,5 +1,38 @@
+# Actions によるビルド設定
 
-<img width="275" alt="image" src="https://user-images.githubusercontent.com/97685486/182817247-828b0966-806b-43a8-bbe0-a1b1c8845b32.png">
+## 署名の作成  
+
+
+
+## Githubへの署名登録  
+
+証明書の設定 参考URL  
+https://devlog.grapecity.co.jp/github-actions-wpf-netcore/  
+https://zenn.dev/nuits_jp/articles/2023-07-04-net-wpf-build-with-actions  
+
+1. Visual Studioで［ツール］－［コマンドライン］－［開発者用 PowerShell］をクリックしてPowerShellを起動  
+
+```BAT
+cd '.\DrumMidiEditorApp\DrumMidiEditorApp (Package)\'
+
+$pfx_cert = Get-Content '.\DrumMidiEditorApp (Package)_TemporaryKey.pfx' -Encoding Byte
+[System.Convert]::ToBase64String($pfx_cert) | Out-File 'DrumMidiEditorApp (Package)_TemporaryKey.txt'
+```
+
+2. Githubの [Settings] - [Secrets] - [Actions] の　[New repository secret]ボタンより下記２つの設定を登録  
+
+1個目  
+- Name：「Base64_Encoded_Pfx」  
+- Value：1で作成した「DrumMidiEditorApp (Package)_TemporaryKey.txt」の中身  
+
+２個目  
+- Name：「Pfx_Key」  
+- Value：署名のパスワード  
+
+
+## Workflowの追加  
+
+<img width="275" alt="image" src="https://user-images.githubusercontent.com/97685486/182817247-828b0966-806b-43a8-bbe0-a1b1c8845b32.png">  
 
 設定メモ
 ```yaml
@@ -19,3 +52,4 @@
     # - name: Execute unit tests
     #   run: dotnet test
 ```
+
