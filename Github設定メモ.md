@@ -36,6 +36,11 @@ $pfx_cert = Get-Content '.\DrumMidiEditorApp (Package)_TemporaryKey.pfx' -Encodi
 
 設定メモ
 ```yaml
+    strategy:
+      matrix:
+        configuration: [Release]
+        #configuration: [Debug, Release]
+
     env:
       Solution_Name: DrumMidiEditorApp.sln
       Test_Project_Path: none
@@ -51,5 +56,16 @@ $pfx_cert = Get-Content '.\DrumMidiEditorApp (Package)_TemporaryKey.pfx' -Encodi
     # Execute all unit tests in the solution
     # - name: Execute unit tests
     #   run: dotnet test
+
+    # Create the app package by building and packaging the Windows Application Packaging project
+    - name: Create the app package
+      run: msbuild $env:Wap_Project_Path /p:Configuration=$env:Configuration /p:UapAppxPackageBuildMode=$env:Appx_Package_Build_Mode /p:AppxBundle=$env:Appx_Bundle /p:PackageCertificateKeyFile=GitHubActionsWorkflow.pfx /p:PackageCertificatePassword=${{ secrets.Pfx_Key }}
+      env:
+        Appx_Bundle: Always
+        Appx_Bundle_Platforms: x64
+        #Appx_Bundle_Platforms: x86|x64
+        Appx_Package_Build_Mode: StoreUpload
+        Configuration: ${{ matrix.configuration }}
+
 ```
 
