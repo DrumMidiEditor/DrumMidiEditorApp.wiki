@@ -21,6 +21,7 @@ Welcome to the DrumMidiEditorApp wiki!
 
 ### ページ別 機能説明  
 
+[Page. MenuBar](./Application-:-MenuBar)  
 [Page. MusicInfo](./Application-:-MusicInfo)  
 [Page. MidiMap](./Application-:-MidiMap)  
 [Page. Edit](./Application-:-Edit)  
