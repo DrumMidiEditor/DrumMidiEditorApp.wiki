@@ -153,4 +153,41 @@ return CanvasBitmap.CreateFromBytes
 
 # CanvasSwapChainPanel  
 
+CanvasControl から CanvasSwapChainPanel への変更は簡単  
+Drawイベントがないので、非同期の描画ループ処理など、描画プロセスの実装が必要  
+
+```XAML
+<canvas:CanvasSwapChainPanel x:Name = "_PlayerCanvas" />
+```
+
+```C#
+// スワップチェイン作成
+_PlayerCanvas.SwapChain = new CanvasSwapChain
+    (
+        new CanvasDevice(),
+        DrawSet.ResolutionScreenWidth,
+        DrawSet.ResolutionScreenHeight,
+        96
+    );
+
+// 描画サイズ変更
+//_PlayerCanvas.SwapChain.ResizeBuffers
+//    (
+//        DrawSet.ResolutionScreenWidth,
+//        DrawSet.ResolutionScreenHeight,
+//        96
+//    );
+
+// 描画開始前準備
+using var drawSession = _PlayerCanvas.SwapChain
+    .CreateDrawingSession( DrawSet.SheetColor.Color );
+
+var args = new CanvasDrawEventArgs( drawSession );
+
+// 描画処理
+//_PlayerSurface?.OnDraw( _PlayerCanvas, args );
+
+// 描画終了
+_PlayerCanvas.SwapChain.Present();
+```
 
