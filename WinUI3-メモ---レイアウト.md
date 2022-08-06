@@ -2,8 +2,7 @@
 
 ## レイアウトの更新
 
-x:Bind でグリッドのRow,Column位置更新はできなかった。  
-コードから直接更新が必要。  
+コードから直接更新  
 
 ```XAML
 <Grid>
@@ -94,6 +93,7 @@ public void UpdateGridLayout()
 
 右にプレイヤー表示  
 <img width="850" alt="image" src="https://user-images.githubusercontent.com/97685486/181009346-dc0c4e95-3afd-4a7d-b6cc-74b950f95f47.png">
+
 
 # RelativePanel  
 
