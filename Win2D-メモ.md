@@ -14,13 +14,13 @@ https://baydachnyy.com/2015/08/04/win2d-how-to-use-graphics-without-knowledge-in
 　DirectXのプログラムしているとよく出てくる SwapChain  
 　プレイヤーの描画はこれを使うようにしないとね  
 
-# CanvasControl
+# CanvasControl  
 
-## 描画
-使う機能メモ
+## 描画  
 
-XAML
-```
+使う機能メモ  
+
+```XAML
 <UserControl 
     xmlns:canvas="using:Microsoft.Graphics.Canvas.UI.Xaml"
     Unloaded="UserControl_Unloaded">
@@ -31,8 +31,8 @@ XAML
 </UserControl>
 ```
 
-イベント処理：
-```
+イベント処理：  
+```C#
 private void UserControl_Unloaded( object sender, RoutedEventArgs args )
 {
 	// Win2D アンロード
@@ -45,8 +45,8 @@ private void _EqualizerCanvas_Draw( CanvasControl sender, CanvasDrawEventArgs ar
 }
 ```
 
-線描画：
-```
+線描画：  
+```C#
 args.DrawingSession.DrawLine
     (
         x1,
@@ -58,8 +58,8 @@ args.DrawingSession.DrawLine
     );
 ```
 
-四角
-```
+四角  
+```C#
 args.DrawingSession.FillRectangle
     (
         aDrawRect,
@@ -73,8 +73,8 @@ args.DrawingSession.DrawRectangle
     );
 ```
 
-円：XY座標は円の中心点、縦横のサイズは半径で指定が必要
-```
+円：XY座標は円の中心点、縦横のサイズは半径で指定が必要  
+```C#
 aGraphics.FillEllipse
   ( 
         (float)( rect.X + rect.Width  / 2 ),
@@ -85,8 +85,8 @@ aGraphics.FillEllipse
   );
 ```
 
-テキスト：テキストの書式設定内でフォントや左寄などの設定が必要
-```
+テキスト：テキストの書式設定内でフォントや左寄などの設定が必要  
+```C#
 args.DrawingSession.DrawText
     (
         aLabelText,
@@ -96,8 +96,8 @@ args.DrawingSession.DrawText
     );
 ```
 
-ひし形（多角形）：CanvasControl sender の情報も必要
-```
+ひし形（多角形）：CanvasControl sender の情報も必要  
+```C#
 Vector2[] ps =
     {
         new( rect._x				, (float)( rect.Y + rect.Height / 2 )	),
@@ -116,13 +116,12 @@ args.DrawingSession.DrawGeometry
 ```
 
 
+## CanvasBitmapの作成  
 
-## CanvasBitmapの作成
-全部は理解できていないが、CanvasBitmapの作成ができた。
+全部は理解できていないが、CanvasBitmapの作成ができた。  
+Canvasのキャプチャも同じようにできそう。（未確認）  
 
-Canvasのキャプチャも同じようにできそう。（未確認）
-
-```
+```C#
 var device = CanvasDevice.GetSharedDevice();
 
 var offscreen = new CanvasRenderTarget
@@ -157,7 +156,11 @@ CanvasControl から CanvasSwapChainPanel への変更は簡単
 Drawイベントがないので、非同期の描画ループ処理など、描画プロセスの実装が必要  
 
 ```XAML
-<canvas:CanvasSwapChainPanel x:Name = "_PlayerCanvas" />
+<UserControl xmlns:canvas="using:Microsoft.Graphics.Canvas.UI.Xaml">
+    <Grid>
+        <canvas:CanvasSwapChainPanel x:Name = "_PlayerCanvas" />
+    </Grid>
+</UserControl>
 ```
 
 ```C#
