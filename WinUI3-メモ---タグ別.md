@@ -282,6 +282,197 @@ Minimum, Maximumの範囲内かのチェックが行われるので
 RoundingAlgorithmによっては、Minimum, Maximumの値まで数値を入力できない場合がある。
 
 
+# RelativePanel  
+
+現状、別ウィンドウを作成できないので、RelativePanel を使用して  
+画面内で移動できるパネルを作成する。  
+
+<img width="971" alt="image" src="https://user-images.githubusercontent.com/97685486/183244694-d3b9fbd1-8055-419b-b33e-27449828bb2f.png">  
+  
+
+- メインページ側で、RelativePanel を使用して、レイアウトを設定  
+
+```XAML
+<RelativePanel>
+
+    <local1:PageMenuBar x:Name="_PageMenuBar" 
+        RelativePanel.AlignTopWithPanel="True"
+        RelativePanel.AlignLeftWithPanel="True"
+        RelativePanel.AlignRightWithPanel="True" />
+
+    <local3:PageNavigation x:Name="_PageNavigation" 
+        RelativePanel.Below="_PageMenuBar"
+        RelativePanel.Above="_PageStatusBar"
+        RelativePanel.AlignLeftWithPanel="True"
+        RelativePanel.AlignRightWithPanel="True" />
+
+    <local2:PageStatusBar x:Name="_PageStatusBar" 
+        RelativePanel.AlignBottomWithPanel="True"
+        RelativePanel.AlignLeftWithPanel="True"
+        RelativePanel.AlignRightWithPanel="True" />
+
+    <local4:PagePlayer x:Name="_PagePlayer"
+        RelativePanel.AlignTopWithPanel="True"
+        RelativePanel.AlignBottomWithPanel="True"
+        RelativePanel.AlignLeftWithPanel="True"                                
+        RelativePanel.AlignRightWithPanel="True"
+        Visibility="{x:Bind ConfigPlayer.DisplayPlayerVisibility, Mode=OneWay}" />
+
+</RelativePanel>
+```
+
+RelativePanelの指定方法  
+
+| 属性名 | 設定内容 |  
+| --- | --- |  
+| Align～WithPanel | Trueで、グリッド内の左右上下に引っ付ける |  
+| Align～With | 入力したアイテム名の左右上下に配置 |  
+| Above | 入力したアイテム名の上に配置 |  
+| Below | 入力したアイテム名の下に配置 |  
+| LeftOf | 入力したアイテム名の左に配置 |  
+| RightOf | 入力したアイテム名の右に配置 |  
+
+- 画面内で移動できるパネルの定義
+
+```XAML
+<Page
+    PointerPressed="Page_PointerPressed"
+    PointerMoved="Page_PointerMoved"
+    PointerReleased="Page_PointerReleased"
+    PointerCaptureLost="Page_PointerReleased"
+    PointerCanceled="Page_PointerReleased"
+    HorizontalAlignment="Left"
+    VerticalAlignment="Top"
+    Background="#00000000">
+</Page>
+```
+
+```C#
+/// <summary>
+/// 表示位置調整用マージン
+/// </summary>
+private Thickness _PageMargin = new();
+
+/// <summary>
+/// マウスアクション
+/// </summary>
+private enum EActionState : int
+{
+	None = 0,
+	PlayerMove,
+	PlayerOff,
+}
+
+/// <summary>
+/// マウスアクション状態
+/// </summary>
+private EActionState _ActionState = EActionState.None;
+
+/// <summary>
+/// ページ移動前の位置
+/// </summary>
+private Point _BeforePos = new();
+
+/// <summary>
+/// マウスダウン処理
+/// </summary>
+/// <param name="sender"></param>
+/// <param name="args"></param>
+private void Page_PointerPressed( object sender, PointerRoutedEventArgs args )
+{
+	if ( _ActionState != EActionState.None )
+	{
+		return;
+	}
+
+	// ページ内ではなく、メインページ基準でのマウスの入力情報を取得する
+	var p = args.GetCurrentPoint( ControlAccess.PageEditerMain );
+//	var p = args.GetCurrentPoint( sender as FrameworkElement );
+
+	if ( p.Properties.IsLeftButtonPressed )
+	{
+		// フォーム移動
+		_BeforePos = p.Position;
+
+		_ActionState = EActionState.PlayerMove;
+	}
+        else if ( p.Properties.IsRightButtonPressed )
+	{
+		// 非表示
+		DrawSet.DisplayPlayer = false;
+		Config.EventUpdatePlayerDisplay();
+
+		_ActionState = EActionState.None;
+	}
+}
+
+/// <summary>
+/// マウス移動処理
+/// </summary>
+/// <param name="sender"></param>
+/// <param name="args"></param>
+private void Page_PointerMoved( object sender, PointerRoutedEventArgs args )
+{
+	if ( _ActionState == EActionState.None )
+	{
+		return;
+	}
+
+	// ページ内ではなく、メインページ基準でのマウスの入力情報を取得する
+	var p = args.GetCurrentPoint( ControlAccess.PageEditerMain );
+//	var p = args.GetCurrentPoint( sender as FrameworkElement );
+
+	switch ( _ActionState )
+	{
+		case EActionState.PlayerMove:
+			SetPagePosition( p.Position );
+			break;
+        }
+}
+
+/// <summary>
+/// マウスアップ処理
+/// </summary>
+/// <param name="sender"></param>
+/// <param name="args"></param>
+private void Page_PointerReleased( object sender, PointerRoutedEventArgs args )
+{
+	if ( _ActionState == EActionState.None )
+	{
+		return;
+	}
+
+	// ページ内ではなく、メインページ基準でのマウスの入力情報を取得する
+	var p = args.GetCurrentPoint( ControlAccess.PageEditerMain );
+//	var p = args.GetCurrentPoint( sender as FrameworkElement );
+
+	switch ( _ActionState )
+	{
+		case EActionState.PlayerMove:
+			SetPagePosition( p.Position );
+			break;
+        }
+
+	_ActionState = EActionState.None;
+}
+
+
+/// <summary>
+/// プレイヤー表示位置設定
+/// </summary>
+/// <param name="aMousePoint"></param>
+private void SetPagePosition( Point aMousePoint )
+{
+	_PageMargin.Left	+= aMousePoint.X - _BeforePos.X;
+	_PageMargin.Top		+= aMousePoint.Y - _BeforePos.Y;
+
+	_BeforePos = aMousePoint;
+
+	Margin = _PageMargin;
+}
+```
+
+
 # Window
 
 ## 複数ウィンドウ
