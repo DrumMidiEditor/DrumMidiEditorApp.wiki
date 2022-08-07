@@ -189,9 +189,9 @@ var frame = CanvasBitmap.CreateFromBytes
         offscreen.GetPixelBytes( 0, 0, (int)offscreen.SizeInPixels.Width, (int)offscreen.SizeInPixels.Height ),
         (int)offscreen.SizeInPixels.Width,
         (int)offscreen.SizeInPixels.Height,
-        DirectXPixelFormat.B8G8R8A8UIntNormalizedSrgb,		// ココ
+        DirectXPixelFormat.R8G8B8A8UIntNormalized,		// ココ
         96,
-        CanvasAlphaMode.Ignore
+        CanvasAlphaMode.Premultiplied
     );
 
 var buffer = frame.GetPixelBytes();
