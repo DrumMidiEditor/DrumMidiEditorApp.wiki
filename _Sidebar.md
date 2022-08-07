@@ -1,4 +1,4 @@
-- [Home](./Home)  
+## [Home](./Home)  
 
 ### 環境設定  
 
