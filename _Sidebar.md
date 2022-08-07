@@ -1,10 +1,10 @@
-## [Home](./Home)  
+# [Home](./Home)  
 
-### 環境設定  
+## 環境設定  
 
 - [アプリインストール方法](./Application-:-Install)  
 
-### ページ別 機能説明  
+## ページ別 機能説明  
 
 - [Page. Config](./Application-:-Config)  
 - [Page. MenuBar](./Application-:-MenuBar)  
@@ -14,10 +14,15 @@
 - [Page. Score](./Application-:-Score)  
 - [Page. Player](./Application-:-Player)  
 
-### 開発メモ  
+## 開発メモ  
 
+### 環境  
 - [Github設定](./Github%E8%A8%AD%E5%AE%9A%E3%83%A1%E3%83%A2)
+
+### Win2D  
 - [Win2D](./Win2D-%E3%83%A1%E3%83%A2)
+
+### WinUI3  
 - [WinUI3](./WinUI3-%E3%83%A1%E3%83%A2)
 - [WinUI3 - Dialog](./WinUI3-%E3%83%A1%E3%83%A2---Dialog)
 - [WinUI3 - FontFamily](./WinUI3-%E3%83%A1%E3%83%A2---FontFamily)
