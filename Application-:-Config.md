@@ -20,7 +20,16 @@
 
 ## ビデオ出力設定  
 
+<img width="293" alt="image" src="https://user-images.githubusercontent.com/97685486/183291256-043087ad-7075-4fdc-b1a4-128980299de6.png">  
 
+- ビデオエンコード  
+　MP4作成時のエンコードを設定します。  
+
+> MP4ファイルの作成は、[opencvsharp](https://github.com/shimat/opencvsharp)を使用しています。  
+> エンコードの詳細については、そちらをご確認ください。  
+
+- ビデオFPS  
+　MP4作成時のFPSを設定します。（１秒間に何回描画するか設定）  
 
 ## プレイヤー共通設定  
 
