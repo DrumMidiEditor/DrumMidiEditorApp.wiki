@@ -115,41 +115,6 @@ args.DrawingSession.DrawGeometry
 	);
 ```
 
-
-## CanvasBitmapの作成  
-
-全部は理解できていないが、CanvasBitmapの作成ができた。  
-Canvasのキャプチャも同じようにできそう。（未確認）  
-
-```C#
-var device = CanvasDevice.GetSharedDevice();
-
-var offscreen = new CanvasRenderTarget
-    (
-        device,
-        ActualSize.X,
-        ActualSize.Y,
-        96
-    );
-
-using var g = offscreen.CreateDrawingSession();
-
-// 描画処理
-g.Clear( DrawSet.SheetColor.Color );
-
-// Bitmap作成
-return CanvasBitmap.CreateFromBytes
-    ( 
-        g,
-        offscreen.GetPixelBytes( 0, 0, (int)offscreen.SizeInPixels.Width, (int)offscreen.SizeInPixels.Height ),
-        (int)offscreen.SizeInPixels.Width,
-        (int)offscreen.SizeInPixels.Height,
-        DirectXPixelFormat.B8G8R8A8UIntNormalizedSrgb,
-        96,
-        CanvasAlphaMode.Ignore
-    );
-```
-
 # CanvasSwapChainPanel  
 
 CanvasControl から CanvasSwapChainPanel への変更は簡単  
@@ -194,3 +159,60 @@ var args = new CanvasDrawEventArgs( drawSession );
 _PlayerCanvas.SwapChain.Present();
 ```
 
+# その他  
+
+## Convert CanvasBitmap to Bitmap  
+
+オフスクリーンに書き込んで、CanvasBitmap を作成後  
+Bitmapへバッファコピーする。  
+
+```C#
+var device = CanvasDevice.GetSharedDevice();
+
+var offscreen = new CanvasRenderTarget
+    (
+        device,
+        ActualSize.X,
+        ActualSize.Y,
+        96
+    );
+
+using var g = offscreen.CreateDrawingSession();
+
+// 描画処理
+g.Clear( DrawSet.SheetColor.Color );
+
+// CanvasBitmap作成
+var frame = CanvasBitmap.CreateFromBytes
+    ( 
+        g,
+        offscreen.GetPixelBytes( 0, 0, (int)offscreen.SizeInPixels.Width, (int)offscreen.SizeInPixels.Height ),
+        (int)offscreen.SizeInPixels.Width,
+        (int)offscreen.SizeInPixels.Height,
+        DirectXPixelFormat.B8G8R8A8UIntNormalizedSrgb,		// ココ
+        96,
+        CanvasAlphaMode.Ignore
+    );
+
+var buffer = frame.GetPixelBytes();
+
+// Bitmap作成
+var bmp = new Bitmap
+    ( 
+	(int)frameSize.Size.Width, 
+	(int)frameSize.Size.Height, 
+	PixelFormat.Format32bppArgb		// ココ
+     );
+
+// CanvasBitmap のデータを Bitmap へコピー
+var bmpData = bmp.LockBits
+(
+    new( 0, 0, bmp.Width, bmp.Height ),
+    ImageLockMode.WriteOnly,
+    bmp.PixelFormat
+);
+
+Marshal.Copy( buffer, 0, bmpData.Scan0, buffer.Length );
+
+bmp.UnlockBits( bmpData );
+```
