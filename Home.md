@@ -32,3 +32,4 @@ Welcome to the DrumMidiEditorApp wiki!
 [Page. MidiMap](./Application-:-MidiMap)  
 [Page. Edit](./Application-:-Edit)  
 [Page. Score](./Application-:-Score)  
+[Page. Player](./Application-:-Player)  
