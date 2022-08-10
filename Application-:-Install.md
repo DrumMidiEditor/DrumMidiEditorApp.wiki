@@ -6,7 +6,7 @@
 
 <img width="278" alt="image" src="https://user-images.githubusercontent.com/97685486/184019916-8eedfb22-d28b-459d-8d80-bfb6b5dcecf0.png">  
 
-* ダウンロードしてZIPファイルを解凍（すべて展開）後  
+* ダウンロードしたZIPファイルを解凍（すべて展開）後  
 「DrumMidiEditorApp (Package)_x.x.x.x_x64.msix」を実行し、アプリをインストールします。  
 
 <img width="606" alt="image" src="https://user-images.githubusercontent.com/97685486/182864517-626a2009-64a0-4f04-bfe6-a289cebaf2db.png">  
