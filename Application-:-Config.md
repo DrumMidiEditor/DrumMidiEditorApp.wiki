@@ -14,7 +14,7 @@
 　Midi-Outイベント送信から実際に音が鳴るまでの遅延時間（秒）を設定します。  
 　必須ではありません。  
 
-　下記の場合、0.046 と指定します。  
+　Superior Drummerより、下記の場合は 0.046(46ms) と指定します。  
 　<img width="354" alt="image" src="https://user-images.githubusercontent.com/97685486/183290932-245e8755-ab84-4b4c-af46-2b27f59e1707.png">  
 
 
