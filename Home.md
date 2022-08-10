@@ -15,6 +15,11 @@ Welcome to the DrumMidiEditorApp wiki!
 | NAudio | BGM再生、周波数解析に使用 |
 | OpenCvSharp4.Windows | MP4の動画出力に使用 |
 
+### 更新履歴
+| 日付 | バージョン | 概要 |
+| --- | --- | --- |
+| 2022.08.11 | 0.1.0.0 | リリース（未検証） |
+
 ### アプリインストール方法  
 
 [Page. Install](./Application-:-Install)  
