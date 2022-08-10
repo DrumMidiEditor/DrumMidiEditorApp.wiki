@@ -13,3 +13,28 @@ Editで入力したノート情報のシーケンスを表示する機能です�
 
 > 現状、アプリ内の範囲でのみ移動可能です。  
 > （別ウィンドウの作成が出来ない為）  
+
+## プレイヤー表示タイプ  
+
+現在、3種類作成しています。（Sequence以外は使い物になりません）
+
+| 種類 | 概要 |
+| --- | --- |
+| Sequence | ノートを右から左へ または 上から下へ流す作り |
+| Score | 譜面表示を目標とした作り |
+| Simuration | ドラムを上から見たような構図の作り |
+
+### Sequence
+
+<img width="359" alt="image" src="https://user-images.githubusercontent.com/97685486/184024285-772c87ce-20ac-41f3-9b77-4c3312f86b1a.png">
+<img width="245" alt="image" src="https://user-images.githubusercontent.com/97685486/184024335-dd5aa54f-71f7-45d4-9743-955e42b9b0a1.png">
+
+### Score
+
+<img width="360" alt="image" src="https://user-images.githubusercontent.com/97685486/184024389-dcb035b2-78a1-48d4-ac3e-ad04412e3811.png">
+
+### Simuration
+
+
+
+
