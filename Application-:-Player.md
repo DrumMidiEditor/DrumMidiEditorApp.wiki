@@ -33,8 +33,10 @@ Editで入力したノート情報のシーケンスを表示する機能です�
 
 <img width="360" alt="image" src="https://user-images.githubusercontent.com/97685486/184024389-dcb035b2-78a1-48d4-ac3e-ad04412e3811.png">
 
-### Simuration
+### Simuration  
 
+<img width="479" alt="image" src="https://user-images.githubusercontent.com/97685486/184236317-336e53e9-2d6c-42ed-952f-1da6ab5ab350.png">
 
+> v0.1.0.0 では異常終了します。  
 
 
