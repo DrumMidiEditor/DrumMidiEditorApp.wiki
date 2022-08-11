@@ -3,6 +3,7 @@
 ## 環境設定  
 
 - [アプリインストール方法](./Application-:-Install)  
+- [テーマ設定について](./Application-:-Thema)  
 
 ## ページ別 機能説明  
 
