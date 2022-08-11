@@ -18,6 +18,7 @@ Welcome to the DrumMidiEditorApp wiki!
 ### 更新履歴
 | 日付 | バージョン | 概要 |
 | --- | --- | --- |
+| 20xx.xx.xx | 0.1.0.1 | Player.Simuration 表示時にクラッシュする不具合修正 |
 | 2022.08.11 | 0.1.0.0 | リリース（未検証） |
 
 ### アプリインストール方法  
