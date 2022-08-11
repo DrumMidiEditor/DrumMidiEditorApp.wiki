@@ -16,20 +16,6 @@ Welcome to the DrumMidiEditorApp wiki!
 | NAudio | BGM再生、周波数解析に使用 |
 | OpenCvSharp4.Windows | MP4の動画出力に使用 |
 
-### アプリインストール方法  
-
-[Page. Install](./Application-:-Install)  
-
-### ページ別 機能説明  
-
-[Page. Config](./Application-:-Config)  
-[Page. MenuBar](./Application-:-MenuBar)  
-[Page. MusicInfo](./Application-:-MusicInfo)  
-[Page. MidiMap](./Application-:-MidiMap)  
-[Page. Edit](./Application-:-Edit)  
-[Page. Score](./Application-:-Score)  
-[Page. Player](./Application-:-Player)  
-
 ### 更新履歴
 | 日付 | バージョン | 概要 |
 | --- | --- | --- |
