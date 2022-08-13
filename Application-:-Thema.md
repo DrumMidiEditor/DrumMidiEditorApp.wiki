@@ -1,10 +1,8 @@
 各PCのテーマ設定によって配色が変わります。  
+アプリごとに Dark / Light の設定が可能らしいですが、未対応です。  
 
-ただ、正しくスタイル設定がしきれていない為  
-テーマによって正しく表示できない場合があります。  
+<img width="996" alt="image" src="https://user-images.githubusercontent.com/97685486/184516738-80d38d61-b934-4a12-978d-bc1e1c4a5903.png">  
+<img width="996" alt="image" src="https://user-images.githubusercontent.com/97685486/184516757-504caad3-15ca-4efa-bc3c-abf6b4e25673.png">  
 
-<img width="687" alt="image" src="https://user-images.githubusercontent.com/97685486/184243329-e45f53ab-3ec8-4cbe-9e4c-2341df048471.png">  
-
-
-v0.1.0.0 時点では Windows11の下記テーマを使用してスタイル設定しています。  
-<img width="735" alt="image" src="https://user-images.githubusercontent.com/97685486/184243922-17a134dc-b151-4762-9a0b-3e31f95a68e2.png">
+テーマの変更は、デスクトップ上で [右クリック]-[個人用設定]-[テーマ] から設定できます。  
+<img width="744" alt="image" src="https://user-images.githubusercontent.com/97685486/184516782-6f2e7659-944d-4010-b1d6-78d558b2ef89.png">
