@@ -285,3 +285,39 @@ private void SetPagePosition( Point aMousePoint )
 }
 ```
 
+# VariableSizedWrapGrid  
+
+https://docs.microsoft.com/ja-jp/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.variablesizedwrapgrid?view=windows-app-sdk-1.1
+
+テーブル表示の１つ  
+```XAML
+<VariableSizedWrapGrid 
+   Orientation="Horizontal" 
+   MaximumRowsOrColumns="2"
+   Width="200"
+   HorizontalAlignment="Left"
+   ItemHeight="64"
+   ItemWidth="100" >
+
+    <NumberBox />
+    <Button  />
+
+</VariableSizedWrapGrid>
+```
+
+<img width="125" alt="image" src="https://user-images.githubusercontent.com/97685486/184516471-c2df45e8-4b6d-4d7f-b480-f5621ebfa7a3.png">
+
+- アイテムサイズは固定の為、最小単位のアイテムサイズを決め  
+  各要素にセル結合数を指定してサイズを調整する。  
+
+```XAML
+VariableSizedWrapGrid.ColumnSpan="2"  
+VariableSizedWrapGrid.RowSpan="2"  
+```
+
+- Width または Height を指定していない場合  
+  サイズを小さくしたときに各要素がラップされる。  
+
+<img width="428" alt="image" src="https://user-images.githubusercontent.com/97685486/184516416-a6171b77-5133-4ae0-a40f-7b37a171b738.png">
+<img width="383" alt="image" src="https://user-images.githubusercontent.com/97685486/184516426-74b03c91-dd52-4865-a10a-e90ea83dbbf4.png">
+
