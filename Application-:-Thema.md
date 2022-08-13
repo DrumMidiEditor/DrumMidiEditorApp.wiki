@@ -1,5 +1,5 @@
 各PCのテーマ設定によって配色が変わります。  
-アプリごとに Dark / Light の設定が可能らしいですが、未対応です。  
+アプリごとに Dark / Light の設定が可能らしいのですが、未対応です。  
 
 <img width="996" alt="image" src="https://user-images.githubusercontent.com/97685486/184516738-80d38d61-b934-4a12-978d-bc1e1c4a5903.png">  
 <img width="996" alt="image" src="https://user-images.githubusercontent.com/97685486/184516757-504caad3-15ca-4efa-bc3c-abf6b4e25673.png">  
