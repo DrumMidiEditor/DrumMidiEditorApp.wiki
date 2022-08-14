@@ -216,3 +216,7 @@ Marshal.Copy( buffer, 0, bmpData.Scan0, buffer.Length );
 
 bmp.UnlockBits( bmpData );
 ```
+
+> 恐らく上記だけだと色がおかしくなるのではないかと思われる  
+> 根拠なしですが、RGBA → ARGB に上書きしているので  
+> A=R, R=G, G=B, B=A の値が設定されている？  
