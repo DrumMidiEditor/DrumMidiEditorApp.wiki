@@ -104,6 +104,35 @@ private void MidiMapGroupGridView_DragItemsCompleted( ListViewBase sender, DragI
 }
 ```
 
+## ItemClickイベント
+
+選択中の選択アイテムを再度選択した場合に処理したい場合
+```XAML
+<GridView
+        SelectionMode="Single"
+        SelectionChanged="MeasureNoGridView_SelectionChanged"
+     +  IsItemClickEnabled="True"
+     +  ItemClick="MeasureNoGridView_ItemClick">
+```
+
+```C#
+private void MeasureNoGridView_ItemClick( object sender, ItemClickEventArgs args )
+{
+    if ( sender is not GridView item )
+    {
+        return;
+    }
+
+    var oldValue = item.SelectedValue;
+    var newValue = args.ClickedItem;
+
+    // 同じ値が選択された場合
+    if ( oldValue?.Equals( newValue ) ?? false )
+    {
+	・・・
+    }
+}
+```
 
 # NavigationView
 
