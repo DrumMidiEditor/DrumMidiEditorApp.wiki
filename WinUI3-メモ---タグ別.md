@@ -134,6 +134,9 @@ private void MeasureNoGridView_ItemClick( object sender, ItemClickEventArgs args
 }
 ```
 
+> SelectionChangedイベントを削除して、ItemClickイベントのみ実装の方がいいか
+
+
 # NavigationView
 
 ## ページキャッシュ
