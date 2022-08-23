@@ -159,6 +159,12 @@ var args = new CanvasDrawEventArgs( drawSession );
 _PlayerCanvas.SwapChain.Present();
 ```
 
+Win2Dのサンプルより垂直同期  
+https://github.com/microsoft/Win2D-Samples/blob/reunion_master/CompositionExample/SwapChainRenderer.cs  
+```C#
+swapChain.WaitForVerticalBlank();
+```
+
 # その他  
 
 ## Convert CanvasBitmap to Bitmap  
