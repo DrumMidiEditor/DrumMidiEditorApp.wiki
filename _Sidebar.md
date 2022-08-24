@@ -34,6 +34,7 @@
 
 ### その他
 - [NAudio](./NAudio)
+- [opencvsharp](./opencvsharp)
 
 ### C#  
 - [メモ](./C#-メモ)  
