@@ -2,46 +2,6 @@
 # mp4出力
 
 ```C#
-	public CanvasBitmap? GetFrame( double aFrameTime )
-    {
-        if ( _Offscreen == null )
-        {
-            return null;
-        }
-
-        try
-        {
-            // フレーム処理
-            _PlayerSurface?.OnMove( aFrameTime );
-
-            // 描画処理
-            using var drawSession = _Offscreen.CreateDrawingSession();
-
-            drawSession.Clear( DrawSet.SheetColor.Color );
-
-            _PlayerSurface?.OnDraw( new CanvasDrawEventArgs( drawSession ) );
-
-            // Bitmap作成
-            return CanvasBitmap.CreateFromBytes
-                (
-                    drawSession,
-                    _Offscreen.GetPixelBytes( 0, 0, (int)_Offscreen.SizeInPixels.Width, (int)_Offscreen.SizeInPixels.Height ),
-                    (int)_Offscreen.SizeInPixels.Width,
-                    (int)_Offscreen.SizeInPixels.Height,
-                    DirectXPixelFormat.R8G8B8A8UIntNormalized,
-                    96,
-                    CanvasAlphaMode.Premultiplied
-                );
-        }
-        catch ( Exception e )
-        {
-            Log.Error( $"{Log.GetThisMethodName}:{e.Message}" );
-            return null;
-        }
-    }
-```
-
-```C#
 var mp4_codec = Config.Media.OutputVideoCodec;
 var fps       = Config.Media.OutputVideoFps;
 
@@ -110,6 +70,47 @@ await Task.Run
              }
         }
 ```
+
+```C#
+public CanvasBitmap? GetFrame( double aFrameTime )
+{
+    if ( _Offscreen == null )
+    {
+        return null;
+    }
+
+    try
+    {
+        // フレーム処理
+        _PlayerSurface?.OnMove( aFrameTime );
+
+        // 描画処理
+        using var drawSession = _Offscreen.CreateDrawingSession();
+
+        drawSession.Clear( DrawSet.SheetColor.Color );
+
+        _PlayerSurface?.OnDraw( new CanvasDrawEventArgs( drawSession ) );
+
+        // CanvasBitmap作成
+        return CanvasBitmap.CreateFromBytes
+            (
+                drawSession,
+                _Offscreen.GetPixelBytes( 0, 0, (int)_Offscreen.SizeInPixels.Width, (int)_Offscreen.SizeInPixels.Height ),
+                (int)_Offscreen.SizeInPixels.Width,
+                (int)_Offscreen.SizeInPixels.Height,
+                DirectXPixelFormat.R8G8B8A8UIntNormalized,
+                96,
+                CanvasAlphaMode.Premultiplied
+            );
+        }
+        catch ( Exception e )
+        {
+            Log.Error( $"{Log.GetThisMethodName}:{e.Message}" );
+            return null;
+        }
+    }
+```
+
 
 ```C#
 using System.Drawing;
