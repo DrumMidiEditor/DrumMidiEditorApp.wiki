@@ -102,13 +102,13 @@ public CanvasBitmap? GetFrame( double aFrameTime )
                 96,
                 CanvasAlphaMode.Premultiplied
             );
-        }
-        catch ( Exception e )
-        {
-            Log.Error( $"{Log.GetThisMethodName}:{e.Message}" );
-            return null;
-        }
     }
+    catch ( Exception e )
+    {
+        Log.Error( $"{Log.GetThisMethodName}:{e.Message}" );
+        return null;
+    }
+}
 ```
 
 
