@@ -7,12 +7,28 @@ https://docs.microsoft.com/ja-jp/windows/apps/design/shell/
 
 ## ローカルトースト通知
 
-トースト通知のパターン
+トースト通知のパターン  
 https://docs.microsoft.com/ja-jp/windows/apps/design/shell/tiles-and-notifications/adaptive-interactive-toasts?tabs=builder-syntax  
 
 
 # バッジ通知  
 <img width="202" alt="image" src="https://user-images.githubusercontent.com/97685486/186592648-c18bea7a-3ad5-4a10-b72c-7f54fa13e7c8.png">  
+
+アプリ特有の概要や状態情報を伝達する  
+- ネットワーク接続状態  
+- ユーザーの状態  
+- 未読メールの数  
+- ソーシャル メディア アプリでの新しい投稿数  
+など  
+
+通知バッジは、アプリが実行されているかどうかに関係なく  
+アプリのタスク バーのアイコンとスタート タイルの右下隅に表示される  
+
+- 数値バッジ
+- グリフバッジ（アイコンで状態を表す）
+
+
+
 
 # プッシュ通知  
 
