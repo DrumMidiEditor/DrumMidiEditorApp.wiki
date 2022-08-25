@@ -154,6 +154,18 @@ NavigationView で Viewを移動すると Pageが新規作成されてしまい�
 * Enabled：キャッシュされない可能性あり  
 * Required：サイズ制限に関係なく常にエントリを生成  
 
+## ページ切替効果
+
+```C#
+// ページ切替効果
+//   ページ更新　　：EntranceNavigationTransitionInfo
+//   ドリル　　　　：DrillInNavigationTransitionInfo
+//   横方向スライド：SlideNavigationTransitionInfo
+//   無効化    　　：SuppressNavigationTransitionInfo
+
+_ContentFrame.Navigate( page_after, null, new SuppressNavigationTransitionInfo() );
+```
+
 # NumberBox
 
 ## 必須入力チェック  
