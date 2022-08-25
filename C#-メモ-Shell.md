@@ -15,12 +15,20 @@ https://docs.microsoft.com/ja-jp/windows/apps/design/shell/
 # タイトル バー
 
 
-# Windows アプリのタイル
+# ライブタイル
 
 タイルとは、[スタート] メニュー上でアプリを表すもの  
 <img width="247" alt="image" src="https://user-images.githubusercontent.com/97685486/186593965-b5b63b99-26eb-40d4-a7c6-7dafa0a04352.png">  
 <img width="286" alt="image" src="https://user-images.githubusercontent.com/97685486/186593998-2d563d2b-417c-445c-9e1b-347a1b4cfb2f.png">  
 
+Package.appxmanifestで設定  
+<img width="760" alt="image" src="https://user-images.githubusercontent.com/97685486/186594349-4a712856-1800-4e5f-973d-78af88ef75c2.png">
+
+## ローカル タイル通知
+
+URI をポーリングして、タイルの状態を更新したりもできるっぽい。
+
+https://docs.microsoft.com/ja-jp/windows/apps/design/shell/tiles-and-notifications/sending-a-local-tile-notification  
 
 
 
