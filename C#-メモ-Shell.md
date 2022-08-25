@@ -15,7 +15,13 @@ https://docs.microsoft.com/ja-jp/windows/apps/design/shell/
 # タイトル バー
 
 
-# スタート メニュー アイコン  
+# Windows アプリのタイル
+
+タイルとは、[スタート] メニュー上でアプリを表すもの  
+<img width="247" alt="image" src="https://user-images.githubusercontent.com/97685486/186593965-b5b63b99-26eb-40d4-a7c6-7dafa0a04352.png">  
+<img width="286" alt="image" src="https://user-images.githubusercontent.com/97685486/186593998-2d563d2b-417c-445c-9e1b-347a1b4cfb2f.png">  
+
+
 
 
 
