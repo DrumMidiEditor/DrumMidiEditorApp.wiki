@@ -60,5 +60,10 @@ https://docs.microsoft.com/ja-jp/windows/apps/design/shell/tiles-and-notificatio
 
 
 
+# ツール
 
+Notifications Visualizer  
+https://docs.microsoft.com/ja-jp/windows/apps/design/shell/tiles-and-notifications/notifications-visualizer  
+
+タイルとトースト通知の視覚的なプレビューが行える
 
