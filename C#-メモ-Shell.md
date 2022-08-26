@@ -15,6 +15,9 @@ https://docs.microsoft.com/ja-jp/windows/apps/design/shell/tiles-and-notificatio
 
 ### トースト構成＆通知
 
+<img width="267" alt="image" src="https://user-images.githubusercontent.com/97685486/186998010-7ad60d4e-8a80-4bc2-8bd4-8b907eabc781.png">
+<img width="251" alt="image" src="https://user-images.githubusercontent.com/97685486/186998160-3f8d416e-b92a-4e92-a2e1-461c6e486552.png">  
+
 ```C#
 // トーストコンテンツを構成後、通知
 new ToastContentBuilder()
