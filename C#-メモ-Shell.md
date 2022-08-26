@@ -1,5 +1,8 @@
 https://docs.microsoft.com/ja-jp/windows/apps/design/shell/  
 
+パッケージの追加が必要  
+<img width="515" alt="image" src="https://user-images.githubusercontent.com/97685486/186910327-1b5ce531-4fde-4aae-943c-b440ce3905f1.png">  
+
 # トースト通知  
 <img width="342" alt="image" src="https://user-images.githubusercontent.com/97685486/186592526-5c837c7d-a66e-4fa9-aafc-c284eea18364.png">  
 
