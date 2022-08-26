@@ -1,3 +1,10 @@
+# Process
+
+```C#
+// フォルダをエクスプローラーで開く
+Process.Start( "EXPLORER.EXE", $"{AppContext.BaseDirectory}" );
+```
+
 # Task  
 
 ## Delay  
