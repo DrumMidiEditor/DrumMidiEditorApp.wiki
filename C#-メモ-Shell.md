@@ -14,6 +14,21 @@ https://docs.microsoft.com/ja-jp/windows/apps/design/shell/
 https://docs.microsoft.com/ja-jp/windows/apps/design/shell/tiles-and-notifications/adaptive-interactive-toasts?tabs=builder-syntax  
 
 
+```C#
+// 全てのトースト履歴をクリア
+ToastNotificationManagerCompat.History.Clear();
+
+// 対象グループのトースト履歴を削除
+ToastNotificationManagerCompat.History.RemoveGroup( "GroupName" );
+
+// 対象タグのトースト履歴を削除
+ToastNotificationManagerCompat.History.Remove( "TagName" );
+
+// 対象タグ・グループに一致するトースト履歴を削除
+ToastNotificationManagerCompat.History.Remove( "TagName", "GroupName" );
+```
+
+
 # バッジ通知  
 <img width="202" alt="image" src="https://user-images.githubusercontent.com/97685486/186592648-c18bea7a-3ad5-4a10-b72c-7f54fa13e7c8.png">  
 
