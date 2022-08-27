@@ -17,6 +17,14 @@
 
 ## 小節分割数
 
+1小節内の分割数を指定することで、指定した間隔でノート入力を行えます  
+<img width="61" alt="image" src="https://user-images.githubusercontent.com/97685486/187024375-3ffc16f2-4082-42fd-aed0-9537f2f164c4.png">  
+
+128分割で入力  
+<img width="464" alt="image" src="https://user-images.githubusercontent.com/97685486/187024442-e1d5b23a-e593-4a36-94c3-19e8b92ffb86.png">
+
+16分割で入力  
+<img width="462" alt="image" src="https://user-images.githubusercontent.com/97685486/187024475-dd86f769-4386-4226-9b79-054f6ff62912.png">
 
 ## 入力音量
 
