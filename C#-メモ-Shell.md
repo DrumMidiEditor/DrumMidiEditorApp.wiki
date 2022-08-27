@@ -260,8 +260,12 @@ new ToastContentBuilder()
 通知バッジは、アプリが実行されているかどうかに関係なく  
 アプリのタスク バーのアイコンとスタート タイルの右下隅に表示される  
 
-- 数値バッジ
-- グリフバッジ（アイコンで状態を表す）
+- 数値バッジ  
+<img width="35" alt="image" src="https://user-images.githubusercontent.com/97685486/187016810-dbc78fb3-793b-4f29-8cd6-143b5ebe67e2.png">  
+
+- グリフバッジ（アイコンで状態を表す）  
+<img width="33" alt="image" src="https://user-images.githubusercontent.com/97685486/187016822-5b421f32-844a-4f34-ac70-d614dd8f045e.png">  
+
 
 # プッシュ通知  
 
