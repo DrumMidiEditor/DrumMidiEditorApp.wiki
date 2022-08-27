@@ -1,3 +1,19 @@
+# コード分析
+
+## 複合代入
+
+```C#
+// 修正前
+if ( measure == null )
+{
+     measure = new Measure();
+}
+
+// 修正後
+measure ??= new Measure();
+```
+
+
 # Process
 
 ```C#
