@@ -17,7 +17,7 @@ Welcome to the DrumMidiEditorApp wiki!
 | OpenCvSharp4.Windows | MP4の動画出力に使用 |
 
 ### 更新履歴
-| 日付 | バージョン | 概要 |
+| date | version | overview |
 | --- | --- | --- |
 | 2022.08.xx | 0.1.3.0 | - [機能改善] Page.Edit シート移動時にFlyout表示で入力範囲を拡大<br>- [機能改善] Errorログ出力時に、既定でCallbackを呼び出すように修正<br>- [機能改善] TraceLogをファイル出力するように設定<br>- [機能改善] プレイヤー描画と音楽再生用のタスク起動に TaskCreationOptions.LongRunning を設定<br>- [不具合修正] Json ファイル読み込み時に、Pointクラスの設定読込でエラーとなる不具合を修正 |
 | 2022.08.23 | 0.1.2.0 | - [機能改善] プレイヤー描画 垂直同期対応<br>- [不具合修正] Page.Edit の小節番号ジャンプ機能にて、同一の小節番号を再選択した際にジャンプしない不具合を修正<br>- [不具合修正] BGM再生開始位置の変更が反映されない不具合を修正 |
