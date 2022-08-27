@@ -293,6 +293,15 @@ ToastNotificationManagerCompat.History.Remove( "TagName" );
 ToastNotificationManagerCompat.History.Remove( "TagName", "GroupName" );
 ```
 
+### スケジュール
+
+```C#
+// 5秒後に通知
+new ToastContentBuilder()
+    .AddText( "5秒後に通知" )
+    .Schedule( DateTime.Now.AddSeconds( 5 ) );
+```
+
 ### ヘッダー
 
 <img width="246" alt="image" src="https://user-images.githubusercontent.com/97685486/187009550-1386c4e1-f32d-4ec4-8686-85a67cb7fb36.png">
