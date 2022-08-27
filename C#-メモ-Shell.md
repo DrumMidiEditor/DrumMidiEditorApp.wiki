@@ -245,6 +245,7 @@ new ToastContentBuilder()
 残  
 - アダプティブ コンテンツ  
 - コンテキスト メニューのアクション  
+- アクティブ化の設定が必要
 
 
 # バッジ通知  
@@ -260,11 +261,59 @@ new ToastContentBuilder()
 通知バッジは、アプリが実行されているかどうかに関係なく  
 アプリのタスク バーのアイコンとスタート タイルの右下隅に表示される  
 
-- 数値バッジ  
+### 数値バッジ  
 <img width="35" alt="image" src="https://user-images.githubusercontent.com/97685486/187016810-dbc78fb3-793b-4f29-8cd6-143b5ebe67e2.png">  
 
-- グリフバッジ（アイコンで状態を表す）  
+```C#
+var badgeXml = BadgeUpdateManager.GetTemplateContent( BadgeTemplateType.BadgeNumber );
+
+// 数値を設定
+// 　1 ～ 99 の数字。 値 0 はグリフ値 "none" と同じであり、バッジをクリア
+// 　99 を超える数字は、"99+" 表示
+var badgeElement = badgeXml.SelectSingleNode( "/badge" ) as XmlElement;
+badgeElement?.SetAttribute( "value", "99" );
+
+// バッジ更新
+BadgeUpdateManager.CreateBadgeUpdaterForApplication().Update( new( badgeXml ) );
+```
+
+### グリフバッジ（アイコンで状態を表す）  
 <img width="33" alt="image" src="https://user-images.githubusercontent.com/97685486/187016822-5b421f32-844a-4f34-ac70-d614dd8f045e.png">  
+
+```C#
+var badgeXml = BadgeUpdateManager.GetTemplateContent( BadgeTemplateType.BadgeGlyph );
+
+var badgeElement = badgeXml.SelectSingleNode( "/badge" ) as XmlElement;
+badgeElement?.SetAttribute( "value", "alert" );
+
+// -----------------------------------------------
+// [グリフ設定値]
+// -----------------------------------------------
+// none        : なし
+// activity    : activity
+// alarm       : alarm(アラーム)
+// alert       : アラート
+// attention   : attention(注意)
+// available   : 利用可能
+// away        : away(離席中)
+// busy        : busy(取り込み中)
+// error       : error
+// newMessage  : newMessage(新しいメッセージ)
+// paused      : paused(一時停止)
+// playing     : playing(再生)
+// unavailable : unavailable(利用不可)
+// -----------------------------------------------
+
+// バッジ更新
+BadgeUpdateManager.CreateBadgeUpdaterForApplication().Update( new( badgeXml ) );
+```
+
+### バッジクリア
+
+```C#
+// バッジをクリア
+BadgeUpdateManager.CreateBadgeUpdaterForApplication().Clear();
+```
 
 
 # プッシュ通知  
