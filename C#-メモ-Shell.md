@@ -48,6 +48,49 @@ https://docs.microsoft.com/ja-jp/windows/apps/design/shell/tiles-and-notificatio
 パッケージの追加が必要  
 <img width="515" alt="image" src="https://user-images.githubusercontent.com/97685486/186910327-1b5ce531-4fde-4aae-943c-b440ce3905f1.png">  
 
+## アクティブ化対応
+
+トースト通知クリック時に、アプリがアクティブ化されるが  
+その際に、下記設定をしていないとエラーになる。  
+
+- Visual Studio の [ツール]-[GUID の作成]からGUIDを取得  
+　<img width="302" alt="image" src="https://user-images.githubusercontent.com/97685486/187049783-50126dc2-d0b2-48a6-826e-ee1045727500.png">  
+
+　<Guid("013F361C-A05E-4425-9E0F-F9D7EA076E56")>
+
+- Package.appxmanifest を編集  
+
+```XML
+<Package
+  ...
+  xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  IgnorableNamespaces="... com desktop">
+  ...
+  <Applications>
+    <Application>
+      ...
+      <Extensions>
+        <!--Specify which CLSID to activate when notification is clicked-->
+        <desktop:Extension Category="windows.toastNotificationActivation">
+            <desktop:ToastNotificationActivation ToastActivatorCLSID="013F361C-A05E-4425-9E0F-F9D7EA076E56" />
+        </desktop:Extension>
+
+        <!--Register COM CLSID-->
+        <com:Extension Category="windows.comServer">
+            <com:ComServer>
+                <com:ExeServer Executable="DrumMidiEditorApp\DrumMidiEditorApp.exe" DisplayName="DrumMidiEditorApp" Arguments="----AppNotificationActivated:">
+                    <com:Class Id="013F361C-A05E-4425-9E0F-F9D7EA076E56" />
+                </com:ExeServer>
+            </com:ComServer>
+        </com:Extension>
+      </Extensions>
+
+    </Application>
+  </Applications>
+ </Package>
+```
+
 ## ローカルトースト通知
 
 トースト通知のパターン  
