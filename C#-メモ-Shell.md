@@ -315,7 +315,7 @@ var notifier = ToastNotificationManagerCompat.CreateToastNotifier();
 var scheduledToasts = notifier.GetScheduledToastNotifications();
 
 var toRemove = scheduledToasts
-    .FirstOrDefault( i => i.Tag == "18365" && i.Group == "ASTR 170B1" );
+    .FirstOrDefault( toast => toast.Tag == "18365" && toast.Group == "ASTR 170B1" );
 
 if ( toRemove != null )
 {
