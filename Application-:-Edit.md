@@ -48,25 +48,60 @@ Volumeエリアで音量編集モード別の操作で対象ノートONの音量
 
 ### FreeHand
 
+フリーハンド  
+<img width="334" alt="image" src="https://user-images.githubusercontent.com/97685486/187027126-c96d797c-196a-4cff-9398-2c432a2602e0.png">  
+
 ### StraightLine
+
+直線  
+<img width="311" alt="image" src="https://user-images.githubusercontent.com/97685486/187027136-6506b6b7-dbe4-4eb7-b6aa-aa610d8a245e.png">
 
 ### Curve1
 
+ベジエ曲線  
+<img width="299" alt="image" src="https://user-images.githubusercontent.com/97685486/187027154-262f7aa0-3189-4550-b1b4-2fa86580f6a7.png">
+
 ### Curve2
+
+ベジエ曲線  
+<img width="293" alt="image" src="https://user-images.githubusercontent.com/97685486/187027169-e21fa6a4-4302-4682-ab98-528656a1d671.png">
 
 ### Curve3
 
+ベジエ曲線  
+<img width="292" alt="image" src="https://user-images.githubusercontent.com/97685486/187027189-866eeaff-fd2f-4309-baac-9b5977866b02.png">
+
 ### Curve4
+
+ベジエ曲線  
+<img width="293" alt="image" src="https://user-images.githubusercontent.com/97685486/187027199-6fa33e8e-37aa-4807-8160-09e88e5917f1.png">
 
 ### UpDown
 
+始点と終点間の音量差を加算  
+<img width="301" alt="image" src="https://user-images.githubusercontent.com/97685486/187027210-e38d0546-8ab9-414d-b5cd-2a7627e2855a.png">  
+<img width="299" alt="image" src="https://user-images.githubusercontent.com/97685486/187027220-15da385b-0d34-46ed-9e19-95a1e004fe57.png">  
+
 ### IntonationHL
+
+始点と終点間の音量差を加算  
+但し、始点より高い音量は＋、始点より低い音量はーで加算  
+<img width="300" alt="image" src="https://user-images.githubusercontent.com/97685486/187027237-025d4d3c-5b81-40df-b9c3-d969d015b348.png">  
+<img width="316" alt="image" src="https://user-images.githubusercontent.com/97685486/187027247-4f8c8ac5-2591-422b-8dc4-c1fa165a3089.png">  
 
 ### IntonationH
 
+始点と終点間の音量差を加算  
+但し、始点より高い音量のみ加算  
+<img width="298" alt="image" src="https://user-images.githubusercontent.com/97685486/187027261-00ef1348-7115-4ea6-8335-803bac7e6be5.png">  
+<img width="299" alt="image" src="https://user-images.githubusercontent.com/97685486/187027274-35f144f8-5548-497a-bbe0-f951edb7c3e7.png">  
+
 ### IntonationL
 
-
+始点と終点間の音量差を加算  
+但し、始点より低い音量のみ加算  
+<img width="297" alt="image" src="https://user-images.githubusercontent.com/97685486/187027284-a254a2fe-a62b-4c23-af1e-89a67212e009.png">  
+<img width="310" alt="image" src="https://user-images.githubusercontent.com/97685486/187027294-ab448b9a-a8aa-4bc3-8c3f-7bc362a3f5d8.png">  
 
 ## 入力ノート
 
