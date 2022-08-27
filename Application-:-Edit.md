@@ -54,6 +54,29 @@
 指定後、ノートONを設定すると指定した音量でノートONが登録されます。  
 <img width="400" alt="image" src="https://user-images.githubusercontent.com/97685486/187024633-16bccf9c-1f1e-4ca4-911b-541f32e4e25b.png">  
 
+## ノート入力・削除
+
+ノートON/OFF の入力切替を行います。  
+<img width="85" alt="image" src="https://user-images.githubusercontent.com/97685486/187028446-562096a0-85f9-496f-9b70-9195c24e419d.png">  
+
+指定位置で  
+- マウス左クリックでノート入力  
+- マウス右クリックでノート削除  
+<img width="321" alt="image" src="https://user-images.githubusercontent.com/97685486/187028520-7441c914-5deb-44ea-8400-633c6d14f212.png">  
+
+> ノートOFF は試しに作成したので、使用はお勧めしません
+
+## 範囲選択
+
+## 移動
+
+
+
+## MidiMap選択
+
+選択した MidiMapGroup or MidiMap の音量を Volume 領域に表示します。  
+<img width="354" alt="image" src="https://user-images.githubusercontent.com/97685486/187028668-98b0954a-8f32-462d-af21-2896726f74e9.png">  
+
 ## 音量編集モード
 
 音量編集モードを指定します。  
@@ -75,35 +98,15 @@ Volumeエリアで音量編集モード別の操作で対象ノートONの音量
 | IntonationH | 始点と終点間の音量差を加算<br>但し、始点より高い音量のみ加算<br><img width="298" alt="image" src="https://user-images.githubusercontent.com/97685486/187027261-00ef1348-7115-4ea6-8335-803bac7e6be5.png"><br><img width="299" alt="image" src="https://user-images.githubusercontent.com/97685486/187027274-35f144f8-5548-497a-bbe0-f951edb7c3e7.png"> |  
 | IntonationL | 始点と終点間の音量差を加算<br>但し、始点より低い音量のみ加算<br><img width="297" alt="image" src="https://user-images.githubusercontent.com/97685486/187027284-a254a2fe-a62b-4c23-af1e-89a67212e009.png"><br><img width="310" alt="image" src="https://user-images.githubusercontent.com/97685486/187027294-ab448b9a-a8aa-4bc3-8c3f-7bc362a3f5d8.png"> |
 
-## 入力ノート
 
 
 ## 範囲選択モード
 
-
-
 ## WaveForm
-
-
-
-
 
 ## Undo/Redo
 
 
-## ノートの縦横
-
-
-
-## MidiMap選択
-
-## ノート入力
-
-## ノート削除
-
-## 範囲選択
-
-## 移動
 
 
 
