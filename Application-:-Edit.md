@@ -115,14 +115,15 @@ Volumeエリアで音量編集モード別の操作で対象ノートONの音量
 | IntonationH | 始点と終点間の音量差を加算<br>但し、始点より高い音量のみ加算<br><img width="298" alt="image" src="https://user-images.githubusercontent.com/97685486/187027261-00ef1348-7115-4ea6-8335-803bac7e6be5.png"><br><img width="299" alt="image" src="https://user-images.githubusercontent.com/97685486/187027274-35f144f8-5548-497a-bbe0-f951edb7c3e7.png"> |  
 | IntonationL | 始点と終点間の音量差を加算<br>但し、始点より低い音量のみ加算<br><img width="297" alt="image" src="https://user-images.githubusercontent.com/97685486/187027284-a254a2fe-a62b-4c23-af1e-89a67212e009.png"><br><img width="310" alt="image" src="https://user-images.githubusercontent.com/97685486/187027294-ab448b9a-a8aa-4bc3-8c3f-7bc362a3f5d8.png"> |
 
+## Undo/Redo
 
+ノート/BPM 入力の Undo/Redo を実行します。
+
+> 検証不十分で不具合も多いかも
 
 ## WaveForm
 
-## Undo/Redo
+> 自動採譜とか自作できないかなと思って、試作した機能。非推奨
 
-
-
-
-
-
+周波数解析 試作  
+<img width="960" alt="image" src="https://user-images.githubusercontent.com/97685486/187029266-9560fad2-42e9-4d0c-a0e0-94943a8fd037.png">
