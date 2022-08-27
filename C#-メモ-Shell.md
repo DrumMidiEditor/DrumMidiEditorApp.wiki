@@ -31,6 +31,9 @@ new ToastContentBuilder()
     // Visual:トーストの視覚的な部分
     // ---------------------------------------------------------
 
+    // ヘッダー：通知ごとに同じ ID を指定すると通知内でグループ化される
+    .AddHeader( "6289", "HeaderTitle", "action=openConversation&id=6289")
+
     // テキスト要素は３つまで追加可能。１行目がメインで、２，３行目がサブ情報
     .AddText( "トースト　テスト通知", hintMaxLines: 2 )
     .AddText( "説明要素：歩きスマホは" )
@@ -205,6 +208,38 @@ ToastNotificationManagerCompat.History.Remove( "TagName" );
 
 // 対象タグ・グループに一致するトースト履歴を削除
 ToastNotificationManagerCompat.History.Remove( "TagName", "GroupName" );
+```
+
+### ヘッダー
+
+<img width="246" alt="image" src="https://user-images.githubusercontent.com/97685486/187009550-1386c4e1-f32d-4ec4-8686-85a67cb7fb36.png">
+
+同じヘッダーIDを使用して、トースト通知  
+```C#
+// ヘッダーテスト
+new ToastContentBuilder()
+    // ---------------------------------------------------------
+    // Visual:トーストの視覚的な部分
+    // ---------------------------------------------------------
+
+    // ヘッダー
+    .AddHeader( "6289", "HeaderTitle", "action=openConversation&id=6289")
+
+    // テキスト要素は３つまで追加可能。１行目がメインで、２，３行目がサブ情報
+    .AddText( "２２２" )
+
+    // ---------------------------------------------------------
+    // Show
+    // ---------------------------------------------------------
+    .Show
+    (
+        ( toast ) =>
+        {
+            toast.Tag               = "TagName2";
+            toast.Group             = "GroupName";
+            toast.ExpirationTime    = DateTime.Now.AddMinutes( 3 );     // 有効期限
+        }
+    ); 
 ```
 
 残  
