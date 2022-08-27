@@ -17,8 +17,6 @@
 （ドラッグ開始位置を基準に、スライドした位置までの差分を等間隔で移動させます）  
 <img width="330" alt="image" src="https://user-images.githubusercontent.com/97685486/187024239-492ee9b6-cae9-4055-9350-e7061e56eadd.png">  
 
-# ノート編集
-
 ## 小節分割数
 
 1小節内の分割数を指定することで、指定した間隔でノート入力を行えます  
@@ -29,6 +27,24 @@
 
 16分割で入力  
 <img width="462" alt="image" src="https://user-images.githubusercontent.com/97685486/187024475-dd86f769-4386-4226-9b79-054f6ff62912.png">
+
+## サポート線
+
+[Measure no] の赤枠の範囲内で、マウス左でスライドさせるとスライドした分の等間隔のサポート線を表示します  
+（マウス右クリックで、サポート線を解除）  
+<img width="464" alt="image" src="https://user-images.githubusercontent.com/97685486/187027940-24118982-2eb0-4f37-8603-c4e6443a7ec7.png">  
+<img width="461" alt="image" src="https://user-images.githubusercontent.com/97685486/187027993-58af429f-cf64-46be-b90b-8c847cd24e56.png">  
+
+## シートの行列の幅調整
+
+１セルのサイズを指定します  
+<img width="149" alt="image" src="https://user-images.githubusercontent.com/97685486/187028042-25a222d9-1e9e-4cbc-be53-6cf47ba8eb7a.png">  
+
+<img width="581" alt="image" src="https://user-images.githubusercontent.com/97685486/187028074-e9b496f0-3da4-4dba-83ee-2aa034bdb0f7.png">  
+
+<img width="582" alt="image" src="https://user-images.githubusercontent.com/97685486/187028096-52cc1004-9020-4b8a-8e96-6cf8d4a45a04.png">  
+
+# ノート編集
 
 ## 入力音量
 
