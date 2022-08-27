@@ -28,6 +28,11 @@
 
 ## 入力音量
 
+ノートON の音量を指定します。  
+<img width="92" alt="image" src="https://user-images.githubusercontent.com/97685486/187024558-f650b73c-c2ce-4119-8bb5-6124a6731f6a.png">  
+
+指定後、ノートONを設定すると指定した音量でノートONが登録されます。  
+<img width="400" alt="image" src="https://user-images.githubusercontent.com/97685486/187024633-16bccf9c-1f1e-4ca4-911b-541f32e4e25b.png">  
 
 ## 入力ノート
 
