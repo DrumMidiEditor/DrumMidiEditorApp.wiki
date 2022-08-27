@@ -328,6 +328,34 @@ https://docs.microsoft.com/ja-JP/azure/notification-hubs/notification-hubs-windo
 # タスク バー  
 
 アプリのタスク バーへのピン留めをアプリから促すことができる  
+```C#
+// APIサポートチェック
+if ( !ApiInformation.IsTypePresent( "Windows.UI.Shell.TaskbarManager" ) )
+{
+    return;
+}
+
+// タスク バーが存在し、ピン留めを使用できるかどうかを確認
+if ( !TaskbarManager.GetDefault().IsPinningAllowed )
+{
+    return;
+}
+
+// アプリが現在タスク バーにピン留めされているかどうかを確認
+if ( await TaskbarManager.GetDefault().IsCurrentAppPinnedAsync() )
+{
+    return;
+}
+
+// ピン止め確認：
+if ( await TaskbarManager.GetDefault().RequestPinCurrentAppAsync() )
+{
+
+}
+```
+
+> RequestPinCurrentAppAsync でエラーとなる。  
+> （インターフェイスが登録されていません）
 
 # タイトル バー
 
