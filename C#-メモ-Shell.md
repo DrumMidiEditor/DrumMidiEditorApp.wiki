@@ -321,7 +321,9 @@ BadgeUpdateManager.CreateBadgeUpdaterForApplication().Clear();
 Windows プッシュ通知サービス (WNS) を利用することで  
 独自のクラウド サービスからトースト更新、タイル更新、バッジ更新、直接更新を送ることができる  
 
-サービスの登録が必要で、めんどそう。  
+サービスの登録が必要で、試すのはめんどう。  
+https://docs.microsoft.com/ja-JP/azure/notification-hubs/notification-hubs-windows-store-dotnet-get-started-wns-push-notification  
+
 
 # タスク バー  
 
