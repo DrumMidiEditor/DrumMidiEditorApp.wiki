@@ -68,6 +68,17 @@
 
 ## 範囲選択
 
+<img width="332" alt="image" src="https://user-images.githubusercontent.com/97685486/187028793-47882537-d61d-4bd0-942c-5688783cb607.png">
+
+マウス左押下後、マウスを移動させることで範囲選択モードとなります。  
+<img width="388" alt="image" src="https://user-images.githubusercontent.com/97685486/187028774-7b0e6b03-1dca-4e37-a2da-110b8cd19196.png">  
+
+| タイプ | イメージ |
+| --- | --- |
+| Normal | 入力した範囲内を選択<br><img width="174" alt="image" src="https://user-images.githubusercontent.com/97685486/187028900-c2f0f4f8-cd0f-49c5-a393-c5c917802803.png"> |
+| Split | 範囲内の左 または 右側の全てを選択します<br><img width="353" alt="image" src="https://user-images.githubusercontent.com/97685486/187028913-47baeaf6-b44d-41e1-ab53-6ed11c005e37.png"> |
+| All | 範囲内の行全てを選択します<br><img width="296" alt="image" src="https://user-images.githubusercontent.com/97685486/187028926-e4aa3c47-47b3-48d5-9db8-ea8803c4f404.png"> |
+
 ## 移動
 
 
@@ -99,8 +110,6 @@ Volumeエリアで音量編集モード別の操作で対象ノートONの音量
 | IntonationL | 始点と終点間の音量差を加算<br>但し、始点より低い音量のみ加算<br><img width="297" alt="image" src="https://user-images.githubusercontent.com/97685486/187027284-a254a2fe-a62b-4c23-af1e-89a67212e009.png"><br><img width="310" alt="image" src="https://user-images.githubusercontent.com/97685486/187027294-ab448b9a-a8aa-4bc3-8c3f-7bc362a3f5d8.png"> |
 
 
-
-## 範囲選択モード
 
 ## WaveForm
 
