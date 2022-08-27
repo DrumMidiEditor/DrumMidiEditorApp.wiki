@@ -79,9 +79,15 @@
 | Split | 範囲内の左 または 右側の全てを選択します<br><img width="353" alt="image" src="https://user-images.githubusercontent.com/97685486/187028913-47baeaf6-b44d-41e1-ab53-6ed11c005e37.png"> |
 | All | 範囲内の行全てを選択します<br><img width="296" alt="image" src="https://user-images.githubusercontent.com/97685486/187028926-e4aa3c47-47b3-48d5-9db8-ea8803c4f404.png"> |
 
-## 移動
+### 範囲選択 機能
 
+範囲選択を
+- マウス左 ドラッグ＆ドロップで、ノート/BPMの移動  
+- マウス右クリックで範囲選択内のノート/BPMを削除  
+- Ctrl + マウス左クリックで、範囲選択内のノート/BPMをコピー  
+  再度、Ctrl + マウス左クリックすることで、その位置を基準にコピーした情報を貼り付けます  
 
+> BPMは、[範囲選択にBPMノートを含める] を ON にしている場合のみ対象となります
 
 ## MidiMap選択
 
