@@ -1,6 +1,8 @@
 
 <img width="967" alt="image" src="https://user-images.githubusercontent.com/97685486/182816036-aaeca4ff-41f9-45dd-9d94-70032b06513d.png">
 
+# シート操作
+
 ## 小節移動
 
 選択した小節番号の位置へ移動します。  
@@ -14,6 +16,8 @@
 ポップアップされた領域をマウス左でスライドさせ、シート位置を移動  
 （ドラッグ開始位置を基準に、スライドした位置までの差分を等間隔で移動させます）  
 <img width="330" alt="image" src="https://user-images.githubusercontent.com/97685486/187024239-492ee9b6-cae9-4055-9350-e7061e56eadd.png">  
+
+# ノート編集
 
 ## 小節分割数
 
@@ -34,6 +38,36 @@
 指定後、ノートONを設定すると指定した音量でノートONが登録されます。  
 <img width="400" alt="image" src="https://user-images.githubusercontent.com/97685486/187024633-16bccf9c-1f1e-4ca4-911b-541f32e4e25b.png">  
 
+## 音量編集モード
+
+音量編集モードを指定します。  
+<img width="98" alt="image" src="https://user-images.githubusercontent.com/97685486/187024740-1fe39813-e15b-4a9f-a271-0d4c269fcaba.png">  
+
+Volumeエリアで音量編集モード別の操作で対象ノートONの音量変更を行います。  
+<img width="466" alt="image" src="https://user-images.githubusercontent.com/97685486/187024823-695e3440-b44d-4081-a909-f1ba476807da.png">  
+
+### FreeHand
+
+### StraightLine
+
+### Curve1
+
+### Curve2
+
+### Curve3
+
+### Curve4
+
+### UpDown
+
+### IntonationHL
+
+### IntonationH
+
+### IntonationL
+
+
+
 ## 入力ノート
 
 
@@ -44,7 +78,6 @@
 ## WaveForm
 
 
-## 音量編集モード
 
 
 
