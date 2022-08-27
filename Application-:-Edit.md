@@ -8,6 +8,12 @@
 
 ## シート移動
 
+シート移動を左クリック  
+<img width="76" alt="image" src="https://user-images.githubusercontent.com/97685486/187024222-b76f4d0d-ea09-4c42-8aa5-2a331e3102e6.png">  
+
+ポップアップされた領域をマウス左でスライドさせ、シート位置を移動  
+（ドラッグ開始位置を基準に、スライドした位置までの差分を等間隔で移動させます）  
+<img width="330" alt="image" src="https://user-images.githubusercontent.com/97685486/187024239-492ee9b6-cae9-4055-9350-e7061e56eadd.png">  
 
 ## 小節分割数
 
