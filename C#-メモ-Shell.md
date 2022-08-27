@@ -296,10 +296,31 @@ ToastNotificationManagerCompat.History.Remove( "TagName", "GroupName" );
 ### スケジュール
 
 ```C#
-// 5秒後に通知
+// スケジュール通知
 new ToastContentBuilder()
     .AddText( "5秒後に通知" )
-    .Schedule( DateTime.Now.AddSeconds( 5 ) );
+    .Schedule
+        ( 
+            DateTime.Now.AddSeconds( 5 ),
+            toast =>
+            {
+                toast.Tag   = "18365";
+                toast.Group = "ASTR 170B1";
+            }
+        );
+
+// スケジュールの削除
+var notifier = ToastNotificationManagerCompat.CreateToastNotifier();
+
+var scheduledToasts = notifier.GetScheduledToastNotifications();
+
+var toRemove = scheduledToasts
+    .FirstOrDefault( i => i.Tag == "18365" && i.Group == "ASTR 170B1" );
+
+if ( toRemove != null )
+{
+    notifier.RemoveFromSchedule( toRemove );
+}
 ```
 
 ### ヘッダー
