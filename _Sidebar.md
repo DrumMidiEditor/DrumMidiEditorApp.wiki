@@ -21,7 +21,7 @@
 - [Github設定](./Github%E8%A8%AD%E5%AE%9A%E3%83%A1%E3%83%A2)
 
 ### Windows App SDK
-- [Shell](./C%23-%E3%83%A1%E3%83%A2-Shell)
+- [Shell](./Shell)
 
 ### Win2D  
 - [Win2D](./Win2D-%E3%83%A1%E3%83%A2)
