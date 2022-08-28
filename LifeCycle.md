@@ -1,5 +1,7 @@
 https://docs.microsoft.com/ja-jp/windows/apps/windows-app-sdk/applifecycle/applifecycle-instancing  
 
+# アプリのインスタンス化
+
 Windows App SDKでは、既定で単一インスタンスアプリとなる。  
 Windows App SDKは、[Microsoft.Windows.AppLifeycle.AppInstance]クラスで管理  
 
