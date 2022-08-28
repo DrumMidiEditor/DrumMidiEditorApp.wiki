@@ -53,3 +53,65 @@ https://docs.microsoft.com/ja-jp/windows/apps/windows-app-sdk/applifecycle/appli
 アクティブ化の登録は、ユーザーごとに行います。  
 アプリが複数のユーザーにインストールされている場合は  
 ユーザーごとにアクティブ化を再登録する必要があります。  
+
+
+
+# アプリの再起動
+
+https://docs.microsoft.com/ja-jp/windows/apps/windows-app-sdk/applifecycle/applifecycle-restart  
+
+restart API を使用すると  
+再起動されたインスタンスに任意のコマンド ライン文字列を提供する機能を含め  
+コマンドで自身を終了および再起動できます。
+
+```C#
+var restartArgsInput = string.Empty;
+
+// アプリ起動時のコマンドライン引数を取得
+var commandLineArguments = Environment.GetCommandLineArgs();
+
+if ( commandLineArguments.Length > 1 )
+{
+    commandLineArguments = commandLineArguments.Skip( 1 ).ToArray();
+
+    restartArgsInput = string.Join( ",", commandLineArguments );
+}
+
+// アクティブ化時の引数を取得
+var activatedArgs = AppInstance.GetCurrent().GetActivatedEventArgs();
+
+switch ( activatedArgs.Kind )
+{
+    case ExtendedActivationKind.Launch:
+        {
+            if ( activatedArgs.Data is ILaunchActivatedEventArgs launchArgs )
+            {
+                var argStrings = launchArgs.Arguments.Split();
+
+                if ( argStrings.Length > 1 )
+                {
+                    argStrings = argStrings.Skip( 1 ).ToArray();
+
+                    restartArgsInput = string.Join( ",", argStrings.Where( s => !string.IsNullOrEmpty( s ) ) );
+                }
+            }
+        }
+        break;
+}
+
+// アプリ再起動
+var restartError = AppInstance.Restart( restartArgsInput );
+
+switch ( restartError )
+{
+    case AppRestartFailureReason.RestartPending:
+        Log.Error( "Another restart is currently pending." );
+        break;
+    case AppRestartFailureReason.InvalidUser:
+        Log.Error( "Current user is not signed in or not a valid user." );
+        break;
+    case AppRestartFailureReason.Other:
+        Log.Error( "Failure restarting." );
+        break;
+}
+```
