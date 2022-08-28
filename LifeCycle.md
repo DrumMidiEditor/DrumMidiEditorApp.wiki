@@ -54,7 +54,9 @@ https://docs.microsoft.com/ja-jp/windows/apps/windows-app-sdk/applifecycle/appli
 アプリが複数のユーザーにインストールされている場合は  
 ユーザーごとにアクティブ化を再登録する必要があります。  
 
+# 電源管理
 
+https://docs.microsoft.com/ja-jp/windows/apps/windows-app-sdk/applifecycle/applifecycle-power
 
 # アプリの再起動
 
