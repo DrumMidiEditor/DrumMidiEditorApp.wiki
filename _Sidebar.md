@@ -23,6 +23,7 @@
 ### Windows App SDK
 - [Shell](./Shell)
 - [ライフサイクル](./LifeCycle)
+- [セキュリティ](./Security)
 
 ### Win2D  
 - [Win2D](./Win2D-%E3%83%A1%E3%83%A2)
