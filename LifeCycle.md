@@ -1,6 +1,6 @@
-https://docs.microsoft.com/ja-jp/windows/apps/windows-app-sdk/applifecycle/applifecycle-instancing  
-
 # アプリのインスタンス化
+
+https://docs.microsoft.com/ja-jp/windows/apps/windows-app-sdk/applifecycle/applifecycle-instancing  
 
 Windows App SDKでは、既定で単一インスタンスアプリとなる。  
 Windows App SDKは、[Microsoft.Windows.AppLifeycle.AppInstance]クラスで管理  
@@ -23,3 +23,33 @@ foreach ( var instance in AppInstance.GetInstances() )
     Log.Info( $"ProcessId={instance.ProcessId}, Key={instance.Key}, IsCurrent={instance.IsCurrent}" );
 }
 ```
+
+# リッチアクティベーション
+
+https://docs.microsoft.com/ja-jp/windows/apps/windows-app-sdk/applifecycle/applifecycle-rich-activation  
+
+パッケージ アプリのアクティブ化は、UWP の 44のアクティブ化の種類すべてがサポートされている。  
+
+すべてのアプリでは、既定で、アクティブ化の種類 Launch がサポートされます。  
+パッケージ アプリでは、アプリケーション マニフェストのエントリを使用して  
+追加のアクティブ化の種類を登録できます。  
+
+このアプリで使うとしたらこれかな  
+- CommandLineLaunch  
+  コマンド ラインからアプリ起動   
+  Windows 10 バージョン 1709 (10.0.16299) で導入  
+
+- File  
+  アプリは、このアプリを処理するために登録されているファイルの種類を持つファイルを起動  
+
+- Launch  
+  ユーザーがアプリを起動したか、コンテンツ タイルをタップ  
+
+- ToastNotification  
+  アプリは、ユーザーがトースト通知の本文をタップしたとき  
+  またはトースト通知内でアクションを実行したときにアクティブ化されました。  
+  Windows 10バージョン 1507 (10.0.10240) で導入  
+
+アクティブ化の登録は、ユーザーごとに行います。  
+アプリが複数のユーザーにインストールされている場合は  
+ユーザーごとにアクティブ化を再登録する必要があります。  
