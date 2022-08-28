@@ -48,3 +48,21 @@ View内で参照する場合
 　ActualSize
 
 　Height, Width は NaN が設定されてる。
+
+
+# デバッグ設定
+
+XAML デバッグ設定、App の OnLaunched で設定する。
+```C#
+// [エラーになる]フレーム レートとフレームごとの CPU 使用率情報を表示するかどうか
+//DebugSettings.EnableFrameRateCounter = true;
+
+// [エラーになる]XAML エラーがエラーを返すのではなく、すぐに FailFast を発生させるかどうか
+//DebugSettings.FailFastOnErrors = true;
+
+// バインド トレース機能
+DebugSettings.IsBindingTracingEnabled = true;
+
+// テキスト パフォーマンス視覚化機能
+DebugSettings.IsTextPerformanceVisualizationEnabled = true;
+```
