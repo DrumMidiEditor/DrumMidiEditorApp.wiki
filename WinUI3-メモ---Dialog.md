@@ -126,6 +126,72 @@ public async static void OpenShowDialogAsync
 
 # 色選択ダイアログ
 
+## Flyout
+
+<img width="325" alt="image" src="https://user-images.githubusercontent.com/97685486/187380804-baae9718-6d07-46ea-8101-2af66c611f05.png">  
+
+使い方あっているのかはわからない。flyoutの破棄処理は必要なのだろうか。  
+```C#
+/// <summary>
+/// 色選択ダイアログ（Flyout）
+/// </summary>
+/// <param name="aElement"></param>
+/// <param name="aColor"></param>
+/// <param name="aAction"></param>
+public static void ColorDialog( FrameworkElement aElement, Color aColor, Action<Color> aAction )
+{
+    var stack_panel = new StackPanel()
+    {
+        Orientation = Orientation.Vertical,
+        Spacing     = 6,
+    };
+
+    var color_picker = new ColorPicker
+    {
+        Color                           = aColor,
+        ColorSpectrumComponents         = ColorSpectrumComponents.ValueSaturation,
+        ColorSpectrumShape              = ColorSpectrumShape.Box,
+        IsColorSpectrumVisible          = true,
+        IsColorPreviewVisible           = true,
+        IsMoreButtonVisible             = false,
+        IsColorSliderVisible            = true,
+        IsColorChannelTextInputVisible  = false,
+        IsHexInputVisible               = true,
+        IsAlphaEnabled                  = true,
+        IsAlphaSliderVisible            = true,
+        IsAlphaTextInputVisible         = false,
+    };
+
+    var apply_button = new Button()
+    {
+        Content = ResourcesHelper.GetString( "Dialog/Apply" ),
+    };
+
+    stack_panel.Children.Add( color_picker );
+    stack_panel.Children.Add( apply_button );
+
+    var flyout = new Flyout()
+    {
+        Content     = stack_panel,
+        Placement   = FlyoutPlacementMode.Right,
+    };
+
+    // 適用ボタン押下時の処理
+    apply_button.Click += ( sender, args ) => 
+    { 
+        aAction( color_picker.Color );
+
+        flyout.Hide();
+    };
+
+    // Flyoutを追加し、表示する
+    FlyoutBase.SetAttachedFlyout( aElement, flyout );
+    FlyoutBase.ShowAttachedFlyout( aElement );
+}
+```
+
+## ContentDialog
+
 <img width="373" alt="image" src="https://user-images.githubusercontent.com/97685486/182300071-845e84dc-a10c-43c7-9ed0-1dd8f1c1234c.png">  
 
 ContentDialog で ColorPicker を表示すると Spectrum が表示されない  
