@@ -1,3 +1,6 @@
+# .net7対応参考
+https://www.ipentec.com/document/csharp-winui3-application-using-dot-net-7
+
 # Windows UI ライブラリ (WinUI)  
 https://docs.microsoft.com/ja-jp/windows/apps/winui/
 
