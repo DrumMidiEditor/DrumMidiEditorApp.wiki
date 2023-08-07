@@ -1,6 +1,8 @@
 # .net7対応参考
 https://www.ipentec.com/document/csharp-winui3-application-using-dot-net-7
 
+<img width="328" alt="image" src="https://github.com/DrumMidiEditor/DrumMidiEditorApp/assets/97685486/21fbb6ce-2598-4bc9-bf23-7825cb92a452">
+
 # Windows UI ライブラリ (WinUI)  
 https://docs.microsoft.com/ja-jp/windows/apps/winui/
 
